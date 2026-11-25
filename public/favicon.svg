@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <!-- Precision Medical Shield (High visibility on both light & dark browser tabs) -->
+  <path
+    d="M20 2.5L35.5 8.2V20C35.5 29.2 28.8 35.4 20 38.4C11.2 35.4 4.5 29.2 4.5 20V8.2L20 2.5Z"
+    fill="#0F2942"
+    stroke="#2DD4BF"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Medical Cross Graphic -->
+  <rect x="17.8" y="10.5" width="4.4" height="19" rx="1.6" fill="#14B8A6" />
+  <rect x="10.5" y="17.8" width="19" height="4.4" rx="1.6" fill="#14B8A6" />
+  <!-- Precision Central Anchor -->
+  <circle cx="20" cy="20" r="2.4" fill="#FFFFFF" />
+</svg>
