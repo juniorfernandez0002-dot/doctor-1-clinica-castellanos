@@ -4,11 +4,11 @@ import { CLINIC_TREATMENTS } from '../data/clinicData';
 import { useClinic } from '../context/ClinicContext';
 
 const BANK_LOGOS = [
-  { name: 'BCP', src: '/images/brands/bcp-card.png', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
+  { name: 'BCP', src: '/images/brands/bcp-card.webp', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
   { name: 'BBVA', src: '/images/brands/bbva-card.webp', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
   { name: 'Interbank', src: '/images/brands/interbank-card.webp', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
-  { name: 'Diners Club', src: '/images/brands/diners-card.png', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
-  { name: 'Scotiabank', src: '/images/brands/scotiabank-card.png', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
+  { name: 'Diners Club', src: '/images/brands/diners-card.webp', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
+  { name: 'Scotiabank', src: '/images/brands/scotiabank-card.webp', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: false },
   { name: 'American Express', src: '/images/brands/amex-wide.svg', cuotas: 'Hasta 12 Cuotas 0%', isSolidRect: true },
 ];
 
@@ -57,6 +57,8 @@ export const BankFinancingSection: React.FC = () => {
                 <img
                   src={bank.src}
                   alt={bank.name}
+                  loading="lazy"
+                  decoding="async"
                   className={
                     bank.isSolidRect
                       ? 'max-h-7 max-w-[92px] object-contain grayscale contrast-125 opacity-80'

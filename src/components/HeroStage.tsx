@@ -53,7 +53,7 @@ const CAMPAIGN_SLIDES: FlagshipCampaignSlide[] = [
     tag: '12 Cuotas Sin Intereses con BCP, BBVA, Interbank y Scotiabank',
     ctaText: 'AGENDAR VALORACIÓN LÁSER',
     treatmentName: 'Láser CO2 Fraccionado UltraPulse 4D',
-    primaryImg: '/images/clinic/hero-laser-co2.jpg',
+    primaryImg: '/images/clinic/hero-laser-co2.webp',
     link: '/tratamiento/laser-co2-ultrapulse',
   },
   {
@@ -67,7 +67,7 @@ const CAMPAIGN_SLIDES: FlagshipCampaignSlide[] = [
     tag: 'Sin reposo prolongado · Retorno inmediato a tus actividades',
     ctaText: 'AGENDAR RINOMODELACIÓN',
     treatmentName: 'Rinomodelación Avanzada No Quirúrgica',
-    primaryImg: '/images/clinic/hero-rinomodelacion.jpg',
+    primaryImg: '/images/clinic/hero-rinomodelacion.webp',
     link: '/tratamiento/rinomodelacion-avanzada',
   },
   {
@@ -81,7 +81,7 @@ const CAMPAIGN_SLIDES: FlagshipCampaignSlide[] = [
     tag: 'Director Médico: Dr. Adrián Castellanos · CMP 74819 · RNE 38291',
     ctaText: 'AGENDAR VALORACIÓN TISULAR',
     treatmentName: 'Tensado Ultrasónico HIFU 7D & Morpheus8',
-    primaryImg: '/images/clinic/hero-morpheus8.jpg',
+    primaryImg: '/images/clinic/hero-morpheus8.webp',
     link: '/tratamiento/morpheus8-hifu7d',
   },
 ];
@@ -278,6 +278,8 @@ export const HeroStage: React.FC = () => {
                 exit="exit"
                 src={active.primaryImg}
                 alt={active.treatmentName}
+                decoding="async"
+                fetchPriority={slideIdx === 0 ? 'high' : 'auto'}
                 className="absolute inset-0 w-full h-full object-cover object-[72%_30%] lg:object-center will-change-transform"
               />
             </AnimatePresence>
@@ -555,8 +557,10 @@ export const HeroStage: React.FC = () => {
           <div className="lg:col-span-4 flex items-center gap-2">
             <div className="w-6 h-6 rounded-full overflow-hidden border border-slate-300 shrink-0">
               <img
-                src="/images/clinic/doctor-portrait.jpg"
+                src="/images/clinic/doctor-portrait.webp"
                 alt="Dr. Adrián Castellanos"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
             </div>

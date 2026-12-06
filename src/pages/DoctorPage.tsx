@@ -47,8 +47,9 @@ export const DoctorPage: React.FC = () => {
               <div className="bg-white p-3 border border-slate-200 rounded-xl">
                 <div className="relative aspect-4/5 w-full overflow-hidden rounded-lg bg-slate-100">
                   <img
-                    src="/images/clinic/doctor-portrait.jpg"
+                    src="/images/clinic/doctor-portrait.webp"
                     alt="Dr. Adrián Castellanos"
+                    decoding="async"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -72,8 +73,10 @@ export const DoctorPage: React.FC = () => {
               {/* Consultation Photo */}
               <div className="rounded-xl overflow-hidden border border-slate-200 aspect-16/10">
                 <img
-                  src="/images/clinic/doctor-consultation.jpg"
+                  src="/images/clinic/doctor-consultation.webp"
                   alt="Dr. Castellanos en Consulta Médica"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

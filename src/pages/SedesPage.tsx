@@ -33,8 +33,9 @@ export const SedesPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="relative aspect-16/10 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
               <img
-                src="/images/clinic/clinic-interior.jpg"
+                src="/images/clinic/clinic-interior.webp"
                 alt="Instalaciones de Clínica Castellanos Miraflores"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-3 left-3 bg-[#181A1F]/90 text-white text-[11px] font-bold px-3 py-1 rounded">
@@ -44,8 +45,10 @@ export const SedesPage: React.FC = () => {
 
             <div className="relative aspect-16/10 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
               <img
-                src="/images/clinic/doctor-consultation.jpg"
+                src="/images/clinic/doctor-consultation.webp"
                 alt="Consultorios de Valoración San Isidro"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-3 left-3 bg-[#181A1F]/90 text-white text-[11px] font-bold px-3 py-1 rounded">

@@ -136,8 +136,9 @@ export const FinanciamientoPage: React.FC = () => {
       {/* 1. Full-Bleed Architectural Financing Hero Banner */}
       <section className="relative w-full min-h-[440px] lg:min-h-[490px] bg-[#141619] overflow-hidden flex items-center">
         <img
-          src="/images/clinic/clinic-interior.jpg"
+          src="/images/clinic/clinic-interior.webp"
           alt="Recepción Clínica Castellanos en Miraflores"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div

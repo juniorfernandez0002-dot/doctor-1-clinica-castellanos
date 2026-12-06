@@ -85,6 +85,8 @@ export const BeforeAfterInteractive: React.FC = () => {
               <img
                 src={activeCase.afterImg}
                 alt={`${activeCase.treatmentName} Después`}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"
               />
               <span className="absolute top-3 right-3 bg-[#181A1F] text-white text-[10px] font-bold px-2 py-1 rounded z-10 uppercase tracking-wider">

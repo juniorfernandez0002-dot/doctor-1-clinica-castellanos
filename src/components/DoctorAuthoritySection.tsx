@@ -14,8 +14,10 @@ export const DoctorAuthoritySection: React.FC = () => {
             <div className="bg-white p-3 border border-slate-200 rounded-lg">
               <div className="relative aspect-4/5 w-full overflow-hidden rounded bg-slate-100">
                 <img
-                  src="/images/clinic/doctor-consultation.jpg"
+                  src="/images/clinic/doctor-consultation.webp"
                   alt="Dr. Adrián Castellanos en Consulta Médica"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

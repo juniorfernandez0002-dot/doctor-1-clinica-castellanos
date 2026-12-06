@@ -14,7 +14,7 @@ export const EspecialidadesPage: React.FC = () => {
       tagline: 'Renovación Celular Profunda y Tratamiento Avanzado de Cicatrices',
       description:
         'Especialidad centrada en la aplicación médica de longitudes de onda ablativas y fraccionadas para regenerar la dermis dañada por el acné severo, fotoenvejecimiento solar, manchas rebeldes y cicatrices traumáticas.',
-      image: '/images/clinic/laser-co2.jpg',
+      image: '/images/clinic/laser-co2.webp',
       technologies: ['Láser CO2 Fraccionado UltraPulse (10,600 nm)', 'Fotona Dynamis 4D (Er:YAG + Nd:YAG)'],
       procedures: [
         { name: 'Láser CO2 Fraccionado UltraPulse 4D', id: 'laser-co2-ultrapulse' },
@@ -28,9 +28,9 @@ export const EspecialidadesPage: React.FC = () => {
         'Protocolo de recuperación asistida con fototerapia regenerativa',
       ],
       proofTitle: 'Evidencia Clínica · Antes y Después',
-      leftImg: '/images/clinic/ba-piel-antes.jpg',
+      leftImg: '/images/clinic/ba-piel-antes.webp',
       leftLabel: 'Antes',
-      rightImg: '/images/clinic/ba-piel-despues.jpg',
+      rightImg: '/images/clinic/ba-piel-despues.webp',
       rightLabel: 'Después',
       proofImgPosition: 'object-center',
       resultNote: '2 sesiones Láser CO2 · Textura uniforme a los 30 días',
@@ -42,7 +42,7 @@ export const EspecialidadesPage: React.FC = () => {
       tagline: 'Estructuración y Perfilado Anatómico sin Quirófano',
       description:
         'Abordaje geométrico del rostro basado en la proporción áurea y vectores de tracción natural. Modela el contorno nasal, proyecta el mentón y define el reborde mandibular en sesiones de 20 a 30 minutos sin incapacidad laboral.',
-      image: '/images/clinic/rinomodelacion.jpg',
+      image: '/images/clinic/rinomodelacion.webp',
       technologies: ['Ácido Hialurónico de Alta Densidad (Juvederm Volux / Restylane)', 'Micro-Cánulas Atraumáticas 25G'],
       procedures: [
         { name: 'Rinomodelación Avanzada sin Cirugía', id: 'rinomodelacion-avanzada' },
@@ -56,9 +56,9 @@ export const EspecialidadesPage: React.FC = () => {
         'Resultados inmediatos con 0 días de reposo obligatorio',
       ],
       proofTitle: 'Evidencia Clínica · Antes y Después',
-      leftImg: '/images/clinic/ba-perfil-antes.jpg',
+      leftImg: '/images/clinic/ba-perfil-antes.webp',
       leftLabel: 'Antes',
-      rightImg: '/images/clinic/ba-perfil-despues.jpg',
+      rightImg: '/images/clinic/ba-perfil-despues.webp',
       rightLabel: 'Después',
       proofImgPosition: 'object-center',
       resultNote: '1 sesión (20 min) · Perfilado armónico inmediato',
@@ -70,7 +70,7 @@ export const EspecialidadesPage: React.FC = () => {
       tagline: 'Preservación de la Juventud sin Rigidez ni Pérdida de Expresión',
       description:
         'Protocolos preventivos y correctivos enfocados en restaurar la elasticidad, firmeza y soporte dérmico. Actúa directamente sobre los compartimentos grasos y la relajación selectiva de la musculatura dinámica.',
-      image: '/images/clinic/bioestimuladores.jpg',
+      image: '/images/clinic/bioestimuladores.webp',
       technologies: ['Toxina Botulínica Aprobada FDA (Botox / Dysport)', 'Morpheus8 Radiofrecuencia Fraccionada', 'Radiesse Hidroxiapatita de Calcio'],
       procedures: [
         { name: 'Morpheus8 Tensado Subdérmico Facial', id: 'morpheus8-hifu7d' },
@@ -84,9 +84,9 @@ export const EspecialidadesPage: React.FC = () => {
         'Preservación de la mímica facial 100% natural',
       ],
       proofTitle: 'Protocolo en Consultorio',
-      leftImg: '/images/clinic/proceso-insumos.jpg',
+      leftImg: '/images/clinic/proceso-insumos.webp',
       leftLabel: 'Insumos Sellados DIGEMID',
-      rightImg: '/images/clinic/proceso-seguimiento.jpg',
+      rightImg: '/images/clinic/proceso-seguimiento.webp',
       rightLabel: 'Control Médico Post-Tratamiento',
       proofImgPosition: 'object-[50%_25%]',
       resultNote: 'Protocolo combinado · Redensificación dérmica progresiva',

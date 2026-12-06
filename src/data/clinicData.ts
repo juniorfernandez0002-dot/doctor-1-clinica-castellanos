@@ -66,7 +66,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '60 min',
     recovery: '4 - 6 días',
     painLevel: 'Mínimo / Anestesia tópica',
-    image: '/images/clinic/laser-co2.jpg',
+    image: '/images/clinic/laser-co2.webp',
     popular: true,
     technology: 'Láser CO2 Fraccionado Ablativo 10,600nm con Scanner Digital',
     indications: [
@@ -90,7 +90,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '25 min',
     recovery: 'Inmediata (0 días de reposo)',
     painLevel: 'Mínimo / Anestesia tópica',
-    image: '/images/clinic/rinomodelacion.jpg',
+    image: '/images/clinic/rinomodelacion.webp',
     popular: true,
     technology: 'Ácido Hialurónico Reticulado Alta Densidad (Juvederm Volux / Restylane Lyft)',
     indications: [
@@ -114,7 +114,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '45 min',
     recovery: '24 horas',
     painLevel: 'Confortable / Micro-cánulas atraumáticas',
-    image: '/images/clinic/armonizacion-facial.jpg',
+    image: '/images/clinic/armonizacion-facial.webp',
     popular: true,
     technology: 'Protocolo MD Codes™ con Hialurónicos Cohesivos Allergan',
     indications: [
@@ -138,7 +138,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '30 min',
     recovery: '24 - 48 horas',
     painLevel: 'Mínimo / Con Lidocaína médica',
-    image: '/images/clinic/labios-rusos.jpg',
+    image: '/images/clinic/labios-rusos.webp',
     technology: 'Ácido Hialurónico Ultra-Suave Juvederm Ultra XC / Volbella',
     indications: [
       'Labios delgados o sin soporte estructural',
@@ -161,7 +161,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '50 min',
     recovery: '4 - 6 días',
     painLevel: 'Anestesia local tumescente (Cero dolor)',
-    image: '/images/clinic/blefaroplastia.jpg',
+    image: '/images/clinic/blefaroplastia.webp',
     technology: 'Micro-corte Láser CO2 con Coagulación Instantánea',
     indications: [
       'Exceso de piel flácida en párpado superior que ensombrece la mirada',
@@ -183,7 +183,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '45 min',
     recovery: '24 - 48 horas',
     painLevel: 'Leve / Anestesia tópica',
-    image: '/images/clinic/morpheus-lifting.jpg',
+    image: '/images/clinic/morpheus-lifting.webp',
     technology: 'Radiofrecuencia Bipolar Fraccionada + Ultrasonido Focalizado SMAS',
     indications: [
       'Flacidez en mejillas y papada ("jowls")',
@@ -205,7 +205,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '20 min',
     recovery: 'Inmediata',
     painLevel: 'Prácticamente indoloro / Aguja 32G',
-    image: '/images/clinic/botox-preventivo.jpg',
+    image: '/images/clinic/botox-preventivo.webp',
     technology: 'OnabotulinumtoxinA Original Allergan USA (Frasco sellado)',
     indications: [
       'Arrugas de expresión al sonreír o fruncir el ceño',
@@ -227,7 +227,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '35 min',
     recovery: '24 horas',
     painLevel: 'Confortable / Cánula suave',
-    image: '/images/clinic/bioestimuladores.jpg',
+    image: '/images/clinic/bioestimuladores.webp',
     technology: 'Hidroxiapatita de Calcio (Radiesse Merz) o Ácido Poli-L-Láctico (Sculptra Galderma)',
     indications: [
       'Piel adelgazada, descolgada o con pérdida de densidad',
@@ -249,7 +249,7 @@ export const CLINIC_TREATMENTS: Treatment[] = [
     duration: '50 min',
     recovery: 'Inmediata (Efecto Glow para eventos)',
     painLevel: 'Relajante / Placentero',
-    image: '/images/clinic/hydrafacial.jpg',
+    image: '/images/clinic/hydrafacial.webp',
     technology: 'Vortex-Fusion Technology + Terapia Fotodinámica LED',
     indications: [
       'Comedones, puntos negros y exceso sebáceo',
@@ -267,8 +267,8 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     category: 'Dermatología Láser',
     patientAge: '31 años',
     sessions: '2 sesiones espaciadas en 40 días',
-    beforeImg: '/images/clinic/ba-piel-antes.jpg',
-    afterImg: '/images/clinic/ba-piel-despues.jpg',
+    beforeImg: '/images/clinic/ba-piel-antes.webp',
+    afterImg: '/images/clinic/ba-piel-despues.webp',
     description: 'Renovación cutánea profunda: eliminación de secuelas de acné en mejillas, cierre de poros dilatados y emparejamiento del tono facial.',
     timeframe: 'Fotografía clínica a los 30 días post-segunda sesión',
   },
@@ -278,8 +278,8 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     category: 'Armonización Facial',
     patientAge: '27 años',
     sessions: '1 sola sesión (20 min)',
-    beforeImg: '/images/clinic/ba-perfil-antes.jpg',
-    afterImg: '/images/clinic/ba-perfil-despues.jpg',
+    beforeImg: '/images/clinic/ba-perfil-antes.webp',
+    afterImg: '/images/clinic/ba-perfil-despues.webp',
     description: 'Rectificación inmediata de giba osteocartilaginosa y rotación armónica del ángulo nasolabial con ácido hialurónico reticulado de alta densidad.',
     timeframe: 'Resultado inmediato obtenido en consultorio',
   },
