@@ -15,31 +15,37 @@
   --border-focus: #181A1F;
 }
 
-html {
-  scroll-behavior: smooth;
-  font-family: 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
-  max-width: 100%;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
 }
 
-body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  max-width: 100%;
-  width: 100%;
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-weight: 500;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3, h4, h5, h6,
 .font-display {
   font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: inherit;
 }
 
 .font-sans,

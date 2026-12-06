@@ -157,7 +157,7 @@ export const FinanciamientoPage: React.FC = () => {
                 <ShieldCheck size={12} />
                 <span>Beneficio Directo · 0% TCEA Real</span>
               </span>
-              <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-slate-300">
+              <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-slate-200">
                 Miraflores &amp; San Isidro · Lima
               </span>
             </div>
@@ -165,11 +165,11 @@ export const FinanciamientoPage: React.FC = () => {
             <div className="h-[1.5px] w-16 bg-gradient-to-r from-[#D8B98A] to-transparent" />
 
             <h1 className="text-3xl sm:text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white">
-              Financia tu Protocolo{' '}
+              <span className="block text-white">Financia tu Protocolo</span>
               <span className="block text-[#D8B98A] mt-1">Hasta en 12 Cuotas 0%</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-slate-100 leading-relaxed max-w-xl">
               Accede a tecnología láser FDA y medicina estética de autor sin descapitalizarte. Cuotas mensuales
               fijas en soles o dólares, presupuesto cerrado por escrito y trazabilidad oficial DIGEMID en cada sesión.
             </p>
