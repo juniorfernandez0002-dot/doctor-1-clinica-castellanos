@@ -81,7 +81,7 @@ export const FinanciamientoPage: React.FC = () => {
     {
       icon: Award,
       title: 'Dirección Médica Directa',
-      desc: 'Todos los protocolos financiados son evaluados y ejecutados personalmente por el Dr. Adrián Castellanos (CMP 74819 · RNE 38291).',
+      desc: 'Todos los tratamientos financiados son evaluados y ejecutados personalmente por el Dr. Adrián Castellanos (CMP 74819 · RNE 38291).',
     },
   ];
 
@@ -110,7 +110,7 @@ export const FinanciamientoPage: React.FC = () => {
     },
     {
       q: '¿El financiamiento aplica para todos los tratamientos y planes combinados?',
-      a: 'Sí. Aplica para los 9 protocolos individuales del catálogo y para planes combinados diseñados tras valoración médica (por ejemplo, Armonización Facial Full Face + Toxina Botulínica o Láser CO2 + Hydrafacial).',
+      a: 'Sí. Aplica para los 9 tratamientos individuales del catálogo y para planes combinados diseñados tras valoración médica (por ejemplo, Armonización Facial Full Face + Toxina Botulínica o Láser CO2 + Hydrafacial).',
     },
     {
       q: '¿Puedo combinar una parte en efectivo o transferencia y el saldo en cuotas?',
@@ -165,7 +165,7 @@ export const FinanciamientoPage: React.FC = () => {
             <div className="h-[1.5px] w-16 bg-gradient-to-r from-[#D8B98A] to-transparent" />
 
             <h1 className="text-3xl sm:text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-white">
-              <span className="block text-white">Financia tu Protocolo</span>
+              <span className="block text-white">Financia tu Tratamiento</span>
               <span className="block text-[#D8B98A] mt-1">Hasta en 12 Cuotas 0%</span>
             </h1>
 
@@ -344,7 +344,7 @@ export const FinanciamientoPage: React.FC = () => {
                 <span>Modalidades Flexibles en Consultorio</span>
               </div>
               <h3 className="text-2xl font-extrabold text-[#181A1F]">
-                Pagos Mixtos &amp; Protocolos Integrales Full Face
+                Pagos Mixtos &amp; Planes Integrales Full Face
               </h3>
               <p className="text-xs sm:text-sm text-[#4A4E57] leading-relaxed">
                 Si prefieres reducir el monto en tu tarjeta de crédito o combinar tratamientos (como{' '}
@@ -385,7 +385,7 @@ export const FinanciamientoPage: React.FC = () => {
                 Atención Prioritaria de Presupuestos
               </span>
               <h4 className="text-lg font-extrabold text-[#181A1F] leading-snug">
-                ¿Necesitas cotizar un protocolo personalizado o pago con tarjeta corporativa?
+                ¿Necesitas cotizar un plan personalizado o pago con tarjeta corporativa?
               </h4>
               <p className="text-xs text-[#4A4E57] leading-relaxed">
                 Nuestro equipo administrativo en Miraflores y San Isidro coordina tu evaluación presencial con el Dr.
@@ -422,7 +422,7 @@ export const FinanciamientoPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-10">
           <div className="max-w-2xl space-y-2">
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#8A6B3F]">
-              Protocolo Administrativo Claro
+              Proceso Administrativo Claro
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#181A1F]">
               Así funciona tu financiamiento paso a paso
