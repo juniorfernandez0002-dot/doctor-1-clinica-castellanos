@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useClinic } from '../context/ClinicContext';
 
 export const FloatingWhatsApp: React.FC = () => {
@@ -7,7 +7,7 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <aside aria-label="Contacto directo por WhatsApp" className="fixed bottom-5 right-5 z-40 pointer-events-none group flex items-center gap-2">
       {/* Direct Contact Tooltip on Hover */}
-      <span className="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200 hidden sm:inline-flex items-center px-3 py-1.5 rounded-md bg-[#0F2942] text-white text-[11px] font-bold tracking-wide border border-slate-700">
+      <span className="opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200 hidden sm:inline-flex items-center px-3 py-1.5 rounded-md bg-[#181A1F] text-white text-[11px] font-bold tracking-wide border border-slate-700">
         WhatsApp Clínico
       </span>
 

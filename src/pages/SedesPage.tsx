@@ -1,22 +1,22 @@
-import React from 'react';
+﻿import React from 'react';
 import { LocationsSection } from '../components/LocationsSection';
 
 export const SedesPage: React.FC = () => {
 
   return (
-    <div className="pt-24 pb-20 bg-[#F8FAFC]">
+    <div className="pt-24 pb-20 bg-[#FAF8F5]">
       {/* Header */}
       <section className="bg-white border-b border-slate-200 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Ubicaciones Oficiales en Lima
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2942] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#181A1F] tracking-tight">
             Nuestras Sedes: Miraflores & San Isidro
           </h1>
 
@@ -37,7 +37,7 @@ export const SedesPage: React.FC = () => {
                 alt="Instalaciones de Clínica Castellanos Miraflores"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-3 left-3 bg-[#0F2942]/90 text-white text-[11px] font-bold px-3 py-1 rounded">
+              <div className="absolute bottom-3 left-3 bg-[#181A1F]/90 text-white text-[11px] font-bold px-3 py-1 rounded">
                 Sede Miraflores · Salas Láser de Alta Precisión
               </div>
             </div>
@@ -48,7 +48,7 @@ export const SedesPage: React.FC = () => {
                 alt="Consultorios de Valoración San Isidro"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-3 left-3 bg-[#0F2942]/90 text-white text-[11px] font-bold px-3 py-1 rounded">
+              <div className="absolute bottom-3 left-3 bg-[#181A1F]/90 text-white text-[11px] font-bold px-3 py-1 rounded">
                 Sede San Isidro · Consultorios Privados de Valoración 3D
               </div>
             </div>

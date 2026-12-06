@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Calendar } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext';
@@ -18,7 +18,7 @@ export const EspecialidadesPage: React.FC = () => {
       technologies: ['Láser CO2 Fraccionado UltraPulse (10,600 nm)', 'Fotona Dynamis 4D (Er:YAG + Nd:YAG)'],
       procedures: [
         { name: 'Láser CO2 Fraccionado UltraPulse 4D', id: 'laser-co2-ultrapulse' },
-        { name: 'Fotona 4D Lifting Láser Facial', id: 'fotona-4d-lifting' },
+        { name: 'Hydrafacial Médico Deluxe + Peeling Enzimático', id: 'hydrafacial-medico-deluxe' },
         { name: 'Blefaroplastia Láser No Ablativa', id: 'blefaroplastia-laser' },
       ],
       benefits: [
@@ -27,6 +27,13 @@ export const EspecialidadesPage: React.FC = () => {
         'Estimulación masiva de colágeno nuevo tipo I y III',
         'Protocolo de recuperación asistida con fototerapia regenerativa',
       ],
+      proofTitle: 'Evidencia Clínica · Antes y Después',
+      leftImg: '/images/clinic/ba-piel-antes.jpg',
+      leftLabel: 'Antes',
+      rightImg: '/images/clinic/ba-piel-despues.jpg',
+      rightLabel: 'Después',
+      proofImgPosition: 'object-center',
+      resultNote: '2 sesiones Láser CO2 · Textura uniforme a los 30 días',
     },
     {
       id: 'armonizacion-facial',
@@ -48,6 +55,13 @@ export const EspecialidadesPage: React.FC = () => {
         'Insumos 100% sellados abiertos en presencia del paciente',
         'Resultados inmediatos con 0 días de reposo obligatorio',
       ],
+      proofTitle: 'Evidencia Clínica · Antes y Después',
+      leftImg: '/images/clinic/ba-perfil-antes.jpg',
+      leftLabel: 'Antes',
+      rightImg: '/images/clinic/ba-perfil-despues.jpg',
+      rightLabel: 'Después',
+      proofImgPosition: 'object-center',
+      resultNote: '1 sesión (20 min) · Perfilado armónico inmediato',
     },
     {
       id: 'rejuvenecimiento',
@@ -69,23 +83,30 @@ export const EspecialidadesPage: React.FC = () => {
         'Efecto tensor duradero de 12 a 18 meses',
         'Preservación de la mímica facial 100% natural',
       ],
+      proofTitle: 'Protocolo en Consultorio',
+      leftImg: '/images/clinic/proceso-insumos.jpg',
+      leftLabel: 'Insumos Sellados DIGEMID',
+      rightImg: '/images/clinic/proceso-seguimiento.jpg',
+      rightLabel: 'Control Médico Post-Tratamiento',
+      proofImgPosition: 'object-[50%_25%]',
+      resultNote: 'Protocolo combinado · Redensificación dérmica progresiva',
     },
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-[#F8FAFC]">
+    <div className="pt-24 pb-20 bg-[#FAF8F5]">
       {/* Page Header */}
       <section className="bg-white border-b border-slate-200 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Áreas de Práctica Médica
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2942] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#181A1F] tracking-tight">
             Especialidades Médicas y Quirúrgicas
           </h1>
 
@@ -111,20 +132,20 @@ export const EspecialidadesPage: React.FC = () => {
                   <img
                     src={esp.image}
                     alt={esp.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-[50%_25%]"
                   />
-                  <span className="absolute top-3 left-3 bg-[#0F2942] text-white text-[10px] font-bold px-2.5 py-1 rounded tracking-wider uppercase">
+                  <span className="absolute top-3 left-3 bg-[#181A1F] text-white text-[10px] font-bold px-2.5 py-1 rounded tracking-wider uppercase">
                     {esp.code}
                   </span>
                 </div>
 
-                <div className="mt-4 p-4 rounded-lg bg-[#F8FAFC] border border-slate-200 space-y-2">
+                <div className="mt-4 p-4 rounded-lg bg-[#FAF8F5] border border-slate-200 space-y-2">
                   <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
                     Plataformas & Tecnologías
                   </span>
                   {esp.technologies.map((t, idx) => (
                     <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-slate-800">
-                      <CheckCircle2 size={13} className="text-[#0D9488] shrink-0" />
+                      <CheckCircle2 size={13} className="text-[#1D4D4F] shrink-0" />
                       <span>{t}</span>
                     </div>
                   ))}
@@ -134,10 +155,10 @@ export const EspecialidadesPage: React.FC = () => {
               {/* Right Column: Narrative & Procedures */}
               <div className={`lg:col-span-7 space-y-6 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
                 <div>
-                  <span className="text-xs font-bold text-[#0D9488] uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-[#1D4D4F] uppercase tracking-wider block">
                     {esp.tagline}
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#181A1F] mt-1">
                     {esp.title}
                   </h2>
                 </div>
@@ -154,11 +175,26 @@ export const EspecialidadesPage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
                     {esp.benefits.map((b, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <span className="text-[#0D9488] font-bold">✓</span>
+                        <span className="text-[#1D4D4F] font-bold">✓</span>
                         <span>{b}</span>
                       </div>
                     ))}
                   </div>
+                </div>
+
+                {/* 4-Phase Clinical Route Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                  {[
+                    { step: '01', label: 'Diagnóstico 3D' },
+                    { step: '02', label: 'Insumos Sellados' },
+                    { step: '03', label: 'Procedimiento' },
+                    { step: '04', label: 'Control Médico' },
+                  ].map((f) => (
+                    <div key={f.step} className="p-2.5 rounded-md bg-[#FAF8F5] border border-slate-200 text-left">
+                      <span className="text-[10px] font-extrabold text-[#1D4D4F] block">FASE {f.step}</span>
+                      <span className="text-xs font-bold text-[#181A1F]">{f.label}</span>
+                    </div>
+                  ))}
                 </div>
 
                 {/* Linked Procedures */}
@@ -171,7 +207,7 @@ export const EspecialidadesPage: React.FC = () => {
                       <Link
                         key={proc.id}
                         to={`/tratamiento/${proc.id}`}
-                        className="px-3 py-1.5 rounded bg-slate-100 hover:bg-[#0F2942] text-slate-800 hover:text-white text-xs font-bold transition-colors border border-slate-200"
+                        className="px-3 py-1.5 rounded bg-slate-100 hover:bg-[#181A1F] text-slate-800 hover:text-white text-xs font-bold transition-colors border border-slate-200"
                       >
                         {proc.name} →
                       </Link>
@@ -180,15 +216,45 @@ export const EspecialidadesPage: React.FC = () => {
                 </div>
 
                 {/* Action button */}
-                <div className="pt-2 flex items-center gap-3">
+                <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => openBooking(`Consulta para: ${esp.title}`)}
-                    className="px-5 py-3 bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center gap-2"
+                    className="px-5 py-3 bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center gap-2"
                   >
                     <Calendar size={14} />
                     <span>Agendar Valoración Médica</span>
                   </button>
+                  <Link
+                    to="/antes-y-despues"
+                    className="px-4 py-3 border border-slate-300 hover:border-[#181A1F] text-[#181A1F] text-xs font-bold uppercase tracking-wider rounded-md transition-colors"
+                  >
+                    Ver casos Antes/Después
+                  </Link>
+                </div>
+
+                {/* Clinical Proof / Protocol Strip */}
+                <div className="mt-4 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D4D4F]">
+                      {esp.proofTitle}
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-500">{esp.resultNote}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="relative aspect-16/10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                      <img src={esp.leftImg} alt={`${esp.title} - ${esp.leftLabel}`} className={`w-full h-full object-cover ${esp.proofImgPosition}`} />
+                      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold uppercase">
+                        {esp.leftLabel}
+                      </span>
+                    </div>
+                    <div className="relative aspect-16/10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                      <img src={esp.rightImg} alt={`${esp.title} - ${esp.rightLabel}`} className={`w-full h-full object-cover ${esp.proofImgPosition}`} />
+                      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#1D4D4F] text-white text-[10px] font-bold uppercase">
+                        {esp.rightLabel}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

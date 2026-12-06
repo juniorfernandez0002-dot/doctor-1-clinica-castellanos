@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar } from 'lucide-react';
 import { CLINIC_TREATMENTS } from '../data/clinicData';
@@ -53,10 +53,10 @@ export const BookingDrawerModal: React.FC = () => {
             </button>
 
             <div className="space-y-1 pr-8">
-              <span className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-[#1D4D4F] uppercase tracking-wider block">
                 Citas & Valoración Médica
               </span>
-              <h3 className="text-2xl font-extrabold text-[#0F2942]">
+              <h3 className="text-2xl font-extrabold text-[#181A1F]">
                 Reserva tu Cita con el Dr. Castellanos
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -72,7 +72,7 @@ export const BookingDrawerModal: React.FC = () => {
                 <select
                   value={treatment}
                   onChange={(e) => setTreatment(e.target.value)}
-                  className="w-full p-3 rounded-md bg-[#F8FAFC] border border-slate-200 font-bold text-slate-800 focus:outline-none focus:border-[#0F2942]"
+                  className="w-full p-3 rounded-md bg-[#FAF8F5] border border-slate-200 font-bold text-slate-800 focus:outline-none focus:border-[#181A1F]"
                 >
                   {CLINIC_TREATMENTS.map((t) => (
                     <option key={t.id} value={t.name}>
@@ -100,8 +100,8 @@ export const BookingDrawerModal: React.FC = () => {
                       onClick={() => setSede(s)}
                       className={`p-2.5 rounded-md text-left font-bold border transition-colors cursor-pointer ${
                         sede === s
-                          ? 'bg-[#0F2942] text-white border-[#0F2942]'
-                          : 'bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-slate-400'
+                          ? 'bg-[#181A1F] text-white border-[#181A1F]'
+                          : 'bg-[#FAF8F5] text-slate-700 border-slate-200 hover:border-slate-400'
                       }`}
                     >
                       {s}
@@ -125,8 +125,8 @@ export const BookingDrawerModal: React.FC = () => {
                       onClick={() => setHorario(h)}
                       className={`p-2.5 rounded-md text-center font-bold border transition-colors cursor-pointer ${
                         horario === h
-                          ? 'bg-[#0F2942] text-white border-[#0F2942]'
-                          : 'bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-slate-400'
+                          ? 'bg-[#181A1F] text-white border-[#181A1F]'
+                          : 'bg-[#FAF8F5] text-slate-700 border-slate-200 hover:border-slate-400'
                       }`}
                     >
                       {h}
@@ -146,7 +146,7 @@ export const BookingDrawerModal: React.FC = () => {
                     placeholder="Ej. Valeria Mendoza"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full p-2.5 rounded-md bg-[#F8FAFC] border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:border-[#0F2942]"
+                    className="w-full p-2.5 rounded-md bg-[#FAF8F5] border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:border-[#181A1F]"
                   />
                 </div>
 
@@ -160,14 +160,14 @@ export const BookingDrawerModal: React.FC = () => {
                     placeholder="Ej. +51 987 654 321"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full p-2.5 rounded-md bg-[#F8FAFC] border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:border-[#0F2942]"
+                    className="w-full p-2.5 rounded-md bg-[#FAF8F5] border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:border-[#181A1F]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-md bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 mt-4"
+                className="w-full py-3.5 px-4 rounded-md bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 mt-4"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Confirmar Solicitud de Cita por WhatsApp</span>

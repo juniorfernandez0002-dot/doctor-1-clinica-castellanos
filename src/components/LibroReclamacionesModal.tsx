@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Send } from 'lucide-react';
 
@@ -73,10 +73,10 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                   className="h-10 sm:h-12 object-contain shrink-0"
                 />
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488] block">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#1D4D4F] block">
                     Conforme al D.S. N° 011-2011-PCM & Ley N° 29571
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0F2942] leading-tight">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#181A1F] leading-tight">
                     Libro de Reclamaciones Virtual
                   </h3>
                 </div>
@@ -103,12 +103,12 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
 
             {submitted ? (
               /* Success State */
-              <div className="p-8 text-center space-y-4 bg-emerald-50 rounded-xl border border-emerald-200">
-                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <div className="p-8 text-center space-y-4 bg-[#F3EFE9] rounded-xl border border-[#DED7CB]">
+                <div className="w-14 h-14 rounded-full bg-white border border-[#DED7CB] text-[#1D4D4F] flex items-center justify-center mx-auto">
                   <CheckCircle2 size={32} />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-xl font-extrabold text-[#0F2942]">
+                  <h4 className="text-xl font-extrabold text-[#181A1F]">
                     Reclamación Registrada con Éxito
                   </h4>
                   <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -116,14 +116,14 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                     con valor legal a su correo electrónico: <strong>{formData.correo}</strong>.
                   </p>
                 </div>
-                <div className="p-3 bg-white rounded border border-emerald-300 max-w-xs mx-auto text-xs">
+                <div className="p-3 bg-white rounded border border-[#DED7CB] max-w-xs mx-auto text-xs">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Código de Seguimiento</span>
-                  <strong className="text-base text-[#0F2942] tracking-wider font-extrabold">REC-2026-00412</strong>
+                  <strong className="text-base text-[#181A1F] tracking-wider font-extrabold">REC-2026-00412</strong>
                 </div>
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-6 py-2.5 bg-[#0F2942] text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-[#1E3A8A] transition-colors"
+                  className="px-6 py-2.5 bg-[#181A1F] text-white text-xs font-bold uppercase tracking-wider rounded-md hover:bg-[#1D4D4F] transition-colors"
                 >
                   Cerrar Ventana
                 </button>
@@ -133,7 +133,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                 {/* 1. Datos del Consumidor */}
                 <div className="space-y-2">
-                  <span className="font-extrabold text-[#0F2942] uppercase tracking-wider block border-b border-slate-200 pb-1">
+                  <span className="font-extrabold text-[#181A1F] uppercase tracking-wider block border-b border-slate-200 pb-1">
                     1. Identificación del Consumidor Reclamante
                   </span>
 
@@ -146,7 +146,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         placeholder="Ej. María Fernanda Rossi"
                         value={formData.nombre}
                         onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                       />
                     </div>
 
@@ -171,7 +171,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                           placeholder="45892147"
                           value={formData.numDoc}
                           onChange={(e) => setFormData({ ...formData, numDoc: e.target.value })}
-                          className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                          className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                         />
                       </div>
                     </div>
@@ -186,7 +186,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         placeholder="+51 987 654 321"
                         value={formData.telefono}
                         onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                       />
                     </div>
 
@@ -198,7 +198,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         placeholder="tu-email@gmail.com"
                         value={formData.correo}
                         onChange={(e) => setFormData({ ...formData, correo: e.target.value })}
-                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                       />
                     </div>
                   </div>
@@ -210,14 +210,14 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                       placeholder="Av. Principal 123, Miraflores, Lima"
                       value={formData.domicilio}
                       onChange={(e) => setFormData({ ...formData, domicilio: e.target.value })}
-                      className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                      className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                     />
                   </div>
                 </div>
 
                 {/* 2. Servicio Contratado */}
                 <div className="space-y-2 pt-2">
-                  <span className="font-extrabold text-[#0F2942] uppercase tracking-wider block border-b border-slate-200 pb-1">
+                  <span className="font-extrabold text-[#181A1F] uppercase tracking-wider block border-b border-slate-200 pb-1">
                     2. Identificación del Servicio Contratado
                   </span>
 
@@ -241,7 +241,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         placeholder="Ej. Láser CO2, Rinomodelación, etc."
                         value={formData.servicio}
                         onChange={(e) => setFormData({ ...formData, servicio: e.target.value })}
-                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                       />
                     </div>
 
@@ -252,7 +252,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         placeholder="Ej. 1290"
                         value={formData.monto}
                         onChange={(e) => setFormData({ ...formData, monto: e.target.value })}
-                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                        className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                       />
                     </div>
                   </div>
@@ -260,7 +260,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
 
                 {/* 3. Detalle de la Reclamación */}
                 <div className="space-y-2 pt-2">
-                  <span className="font-extrabold text-[#0F2942] uppercase tracking-wider block border-b border-slate-200 pb-1">
+                  <span className="font-extrabold text-[#181A1F] uppercase tracking-wider block border-b border-slate-200 pb-1">
                     3. Detalle de la Reclamación
                   </span>
 
@@ -268,7 +268,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                     <label
                       className={`p-3 rounded-lg border cursor-pointer flex items-center justify-between transition-colors ${
                         claimType === 'reclamo'
-                          ? 'bg-teal-50 border-[#0D9488] text-[#0F2942]'
+                          ? 'bg-[#F3EFE9] border-[#1D4D4F] text-[#181A1F]'
                           : 'bg-slate-50 border-slate-200 text-slate-600'
                       }`}
                     >
@@ -283,14 +283,14 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         name="claimType"
                         checked={claimType === 'reclamo'}
                         onChange={() => setClaimType('reclamo')}
-                        className="accent-[#0D9488]"
+                        className="accent-[#1D4D4F]"
                       />
                     </label>
 
                     <label
                       className={`p-3 rounded-lg border cursor-pointer flex items-center justify-between transition-colors ${
                         claimType === 'queja'
-                          ? 'bg-teal-50 border-[#0D9488] text-[#0F2942]'
+                          ? 'bg-[#F3EFE9] border-[#1D4D4F] text-[#181A1F]'
                           : 'bg-slate-50 border-slate-200 text-slate-600'
                       }`}
                     >
@@ -305,7 +305,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                         name="claimType"
                         checked={claimType === 'queja'}
                         onChange={() => setClaimType('queja')}
-                        className="accent-[#0D9488]"
+                        className="accent-[#1D4D4F]"
                       />
                     </label>
                   </div>
@@ -320,7 +320,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                       placeholder="Describa detalladamente lo sucedido..."
                       value={formData.detalle}
                       onChange={(e) => setFormData({ ...formData, detalle: e.target.value })}
-                      className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                      className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                     />
                   </div>
 
@@ -334,7 +334,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                       placeholder="Indique qué solución o medida solicita a la clínica..."
                       value={formData.pedido}
                       onChange={(e) => setFormData({ ...formData, pedido: e.target.value })}
-                      className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#0F2942]"
+                      className="w-full p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:border-[#181A1F]"
                     />
                   </div>
                 </div>
@@ -342,7 +342,7 @@ export const LibroReclamacionesModal: React.FC<LibroReclamacionesModalProps> = (
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-4 rounded-md bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-3.5 px-4 rounded-md bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Send size={14} />
                     <span>Enviar Reclamación Formal</span>

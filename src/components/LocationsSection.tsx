@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { MapPin, Clock, Car, Phone } from 'lucide-react';
 import { DOCTOR_PROFILE } from '../data/clinicData';
 import { useClinic } from '../context/ClinicContext';
@@ -32,14 +32,14 @@ export const LocationsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Atención Presencial en Lima
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F2942] leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#181A1F] leading-tight">
             Nuestras Sedes en Miraflores y San Isidro
           </h2>
 
@@ -53,17 +53,17 @@ export const LocationsSection: React.FC = () => {
           {locations.map((loc, i) => (
             <div
               key={i}
-              className="p-8 rounded-lg bg-[#F8FAFC] border border-slate-200 text-left space-y-6 flex flex-col justify-between"
+              className="p-8 rounded-lg bg-[#FAF8F5] border border-slate-200 text-left space-y-6 flex flex-col justify-between"
             >
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-[#0D9488]">
+                <div className="flex items-center gap-2 text-[#1D4D4F]">
                   <MapPin className="w-4 h-4 shrink-0" />
                   <span className="text-[10px] font-bold uppercase tracking-wider">
                     Sede Oficial · Dr. Adrián Castellanos
                   </span>
                 </div>
 
-                <h3 className="text-xl font-extrabold text-[#0F2942] leading-snug">
+                <h3 className="text-xl font-extrabold text-[#181A1F] leading-snug">
                   {loc.name}
                 </h3>
 
@@ -74,7 +74,7 @@ export const LocationsSection: React.FC = () => {
                   </p>
                   <p className="text-slate-500 font-medium">{loc.reference}</p>
                   <p className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                    <Clock className="w-3.5 h-3.5 text-[#1D4D4F] shrink-0" />
                     <span>{loc.hours}</span>
                   </p>
                   <p className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export const LocationsSection: React.FC = () => {
                     <span>{loc.parking}</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#0D9488] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#1D4D4F] shrink-0" />
                     <span className="font-bold text-slate-800">{loc.phone}</span>
                   </p>
                 </div>
@@ -103,7 +103,7 @@ export const LocationsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openBooking(`Cita en ${loc.name}`)}
-                  className="py-3 px-3 rounded-md bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider transition-colors text-center cursor-pointer"
+                  className="py-3 px-3 rounded-md bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider transition-colors text-center cursor-pointer"
                 >
                   Agendar en esta Sede
                 </button>

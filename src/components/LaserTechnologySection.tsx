@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext';
 
@@ -46,14 +46,14 @@ export const LaserTechnologySection: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Equipamiento de Grado Médico
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F2942] leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#181A1F] leading-tight">
             Tecnología Láser Aprobada por la FDA
           </h2>
 
@@ -68,18 +68,18 @@ export const LaserTechnologySection: React.FC = () => {
           {TECHNOLOGIES.map((tech, idx) => (
             <div
               key={idx}
-              className="bg-[#F8FAFC] border border-slate-200 rounded-lg p-6 flex flex-col justify-between text-left hover:border-slate-400 transition-colors"
+              className="bg-[#FAF8F5] border border-slate-200 rounded-lg p-6 flex flex-col justify-between text-left hover:border-slate-400 transition-colors"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#0D9488] bg-white px-2 py-0.5 rounded border border-slate-200">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D4D4F] bg-white px-2 py-0.5 rounded border border-slate-200">
                     {tech.tag}
                   </span>
-                  <ShieldCheck size={16} className="text-[#0D9488]" />
+                  <ShieldCheck size={16} className="text-[#1D4D4F]" />
                 </div>
 
                 <div>
-                  <h3 className="text-base font-extrabold text-[#0F2942] leading-snug">
+                  <h3 className="text-base font-extrabold text-[#181A1F] leading-snug">
                     {tech.name}
                   </h3>
                   <span className="text-xs text-slate-500 font-semibold block mt-0.5">
@@ -108,7 +108,7 @@ export const LaserTechnologySection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openBooking(`Información sobre: ${tech.name}`)}
-                  className="text-[#0F2942] font-bold hover:underline cursor-pointer"
+                  className="text-[#181A1F] font-bold hover:underline cursor-pointer"
                 >
                   Consultar →
                 </button>

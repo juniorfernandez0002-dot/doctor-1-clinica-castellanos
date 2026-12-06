@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ShieldCheck, Award, GraduationCap, CheckCircle2, Calendar, ArrowRight } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext';
 
@@ -6,7 +6,7 @@ export const DoctorAuthoritySection: React.FC = () => {
   const { openBooking } = useClinic();
 
   return (
-    <section id="doctor" className="py-24 bg-[#F8FAFC] border-b border-slate-200">
+    <section id="doctor" className="py-24 bg-[#FAF8F5] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Doctor Image with Consultation Setting */}
@@ -22,7 +22,7 @@ export const DoctorAuthoritySection: React.FC = () => {
 
               <div className="p-4 bg-white border-t border-slate-200 mt-2 flex items-center justify-between text-xs">
                 <div>
-                  <span className="font-extrabold text-[#0F2942] block">
+                  <span className="font-extrabold text-[#181A1F] block">
                     Dr. Adrián Castellanos
                   </span>
                   <span className="text-slate-500 font-semibold block">
@@ -30,7 +30,7 @@ export const DoctorAuthoritySection: React.FC = () => {
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="font-bold text-[#0D9488] block">
+                  <span className="font-bold text-[#1D4D4F] block">
                     CMP 74819
                   </span>
                   <span className="text-slate-500 font-semibold block">
@@ -45,13 +45,13 @@ export const DoctorAuthoritySection: React.FC = () => {
           <div className="lg:col-span-7 text-left space-y-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-                <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+                <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+                <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
                   Trayectoria Médica & Certificaciones
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2942] leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#181A1F] leading-tight">
                 La Seguridad de Poner tu Rostro en Manos de un Especialista.
               </h2>
             </div>
@@ -65,8 +65,8 @@ export const DoctorAuthoritySection: React.FC = () => {
             {/* 4 Pillars of Medical Practice */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 bg-white border border-slate-200 rounded-lg space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                  <ShieldCheck size={16} className="text-[#0D9488]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#181A1F]">
+                  <ShieldCheck size={16} className="text-[#1D4D4F]" />
                   <span>Insumos 100% Sellados</span>
                 </div>
                 <p className="text-xs text-slate-500">
@@ -75,8 +75,8 @@ export const DoctorAuthoritySection: React.FC = () => {
               </div>
 
               <div className="p-4 bg-white border border-slate-200 rounded-lg space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                  <GraduationCap size={16} className="text-[#0D9488]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#181A1F]">
+                  <GraduationCap size={16} className="text-[#1D4D4F]" />
                   <span>Especialista Certificado</span>
                 </div>
                 <p className="text-xs text-slate-500">
@@ -85,8 +85,8 @@ export const DoctorAuthoritySection: React.FC = () => {
               </div>
 
               <div className="p-4 bg-white border border-slate-200 rounded-lg space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                  <Award size={16} className="text-[#0D9488]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#181A1F]">
+                  <Award size={16} className="text-[#1D4D4F]" />
                   <span>Tecnología Láser FDA</span>
                 </div>
                 <p className="text-xs text-slate-500">
@@ -95,8 +95,8 @@ export const DoctorAuthoritySection: React.FC = () => {
               </div>
 
               <div className="p-4 bg-white border border-slate-200 rounded-lg space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0F2942]">
-                  <CheckCircle2 size={16} className="text-[#0D9488]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#181A1F]">
+                  <CheckCircle2 size={16} className="text-[#1D4D4F]" />
                   <span>Sin Tiempos de Reposo</span>
                 </div>
                 <p className="text-xs text-slate-500">
@@ -110,7 +110,7 @@ export const DoctorAuthoritySection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openBooking('Consulta con el Dr. Adrián Castellanos')}
-                className="px-6 py-3.5 bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="px-6 py-3.5 bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <Calendar size={14} />
                 <span>Agendar Consulta con el Especialista</span>

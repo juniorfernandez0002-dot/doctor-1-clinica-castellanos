@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { CLINIC_BEFORE_AFTER } from '../data/clinicData';
 import { useClinic } from '../context/ClinicContext';
@@ -34,14 +34,14 @@ export const BeforeAfterInteractive: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Evidencia Clínica Real · Casos de Éxito
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F2942] leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#181A1F] leading-tight">
             Casos Reales de Antes y Después
           </h2>
 
@@ -62,7 +62,7 @@ export const BeforeAfterInteractive: React.FC = () => {
                 }}
                 className={`px-4 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer ${
                   activeCaseIndex === index
-                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    ? 'bg-[#181A1F] text-white border-[#181A1F]'
                     : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
                 }`}
               >
@@ -73,7 +73,7 @@ export const BeforeAfterInteractive: React.FC = () => {
         </div>
 
         {/* Comparison Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8FAFC] rounded-lg p-6 sm:p-10 border border-slate-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FAF8F5] rounded-lg p-6 sm:p-10 border border-slate-200">
           {/* Interactive Before/After Split Viewer */}
           <div className="lg:col-span-7 flex justify-center">
             <div
@@ -87,7 +87,7 @@ export const BeforeAfterInteractive: React.FC = () => {
                 alt={`${activeCase.treatmentName} Después`}
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"
               />
-              <span className="absolute top-3 right-3 bg-[#0F2942] text-white text-[10px] font-bold px-2 py-1 rounded z-10 uppercase tracking-wider">
+              <span className="absolute top-3 right-3 bg-[#181A1F] text-white text-[10px] font-bold px-2 py-1 rounded z-10 uppercase tracking-wider">
                 Después
               </span>
 
@@ -111,7 +111,7 @@ export const BeforeAfterInteractive: React.FC = () => {
                 className="absolute inset-y-0 w-0.5 bg-white z-20 pointer-events-none"
                 style={{ left: `${sliderPosition}%` }}
               >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border border-slate-300 flex items-center justify-center text-[#0F2942] text-xs font-extrabold">
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border border-slate-300 flex items-center justify-center text-[#181A1F] text-xs font-extrabold">
                   ↔
                 </div>
               </div>
@@ -121,10 +121,10 @@ export const BeforeAfterInteractive: React.FC = () => {
           {/* Case Clinical Dossier */}
           <div className="lg:col-span-5 text-left space-y-5">
             <div>
-              <span className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-[#1D4D4F] uppercase tracking-wider block">
                 Ficha Técnica del Procedimiento
               </span>
-              <h3 className="text-2xl font-extrabold text-[#0F2942] mt-1">
+              <h3 className="text-2xl font-extrabold text-[#181A1F] mt-1">
                 {activeCase.treatmentName}
               </h3>
             </div>
@@ -165,7 +165,7 @@ export const BeforeAfterInteractive: React.FC = () => {
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">
                   Técnica Utilizada
                 </span>
-                <span className="font-bold text-[#0D9488] mt-0.5 block">
+                <span className="font-bold text-[#1D4D4F] mt-0.5 block">
                   100% Sin Cirugía
                 </span>
               </div>
@@ -175,7 +175,7 @@ export const BeforeAfterInteractive: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openBooking(`Consulta para valoración de: ${activeCase.treatmentName}`)}
-                className="w-full py-3.5 bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <Calendar size={14} />
                 <span>Solicitar Valoración para este Tratamiento</span>

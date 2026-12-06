@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #F8FAFC;
+  --bg-page: #FAF8F5;
+  --bg-surface: #F3EFE9;
   --bg-white: #FFFFFF;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --medical-navy: #0F2942;
-  --medical-blue: #1E40AF;
-  --medical-teal: #0D9488;
-  --border-light: #E2E8F0;
-  --border-focus: #0F2942;
+  --bg-smoke: #F2F2F2;
+  --text-primary: #181A1F;
+  --text-secondary: #4A4E57;
+  --text-muted: #616161;
+  --medical-obsidian: #181A1F;
+  --medical-sage: #1D4D4F;
+  --medical-gold: #A68557;
+  --border-light: #E5DFD5;
+  --border-focus: #181A1F;
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   max-width: 100%;
 }
@@ -26,16 +28,15 @@ body {
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Robust, punchy clinical display headings - No thin hairline fonts, no stretched fonts, no pretentious serif */
 h1, h2, h3, h4, h5, h6,
 .font-display {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: inherit;
@@ -43,10 +44,13 @@ h1, h2, h3, h4, h5, h6,
 
 .font-sans,
 .font-body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Eyebrows & Clinical Badges */
+.font-microsoft {
+  font-family: 'Segoe UI', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 .eyebrow-clinical {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
@@ -55,16 +59,14 @@ h1, h2, h3, h4, h5, h6,
   text-transform: uppercase;
 }
 
-/* Numeric pricing and tabular data */
 .num-tabular {
   font-variant-numeric: tabular-nums;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
 }
 
-/* Hairline dividers */
 .border-hairline {
-  border-color: #E2E8F0;
+  border-color: #E5DFD5;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -75,13 +77,11 @@ h1, h2, h3, h4, h5, h6,
   scrollbar-width: none;
 }
 
-/* Zero shadows by default on standard cards */
 .no-shadow {
   box-shadow: none !important;
 }
 
-/* Selection */
 ::selection {
-  background-color: #0F2942;
+  background-color: #181A1F;
   color: #FFFFFF;
 }

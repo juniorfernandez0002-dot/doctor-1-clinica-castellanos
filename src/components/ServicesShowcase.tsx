@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+﻿import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, FileText } from 'lucide-react';
 import { CLINIC_TREATMENTS } from '../data/clinicData';
 import { useClinic } from '../context/ClinicContext';
 
@@ -99,35 +100,40 @@ export const ServicesShowcase: React.FC = () => {
             return (
               <div
                 key={treatment.id}
-                className="bg-white rounded-lg border border-slate-200 hover:border-[#0F2942] transition-colors flex flex-col justify-between overflow-hidden text-left"
+                className="bg-white rounded-lg border border-slate-200 hover:border-[#181A1F] transition-colors flex flex-col justify-between overflow-hidden text-left"
               >
                 <div>
-                  {/* Image Container with Flat Hairline Header */}
-                  <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+                  {/* Image Container with Flat Hairline Header (Clickable to Treatment Detail) */}
+                  <Link
+                    to={`/tratamiento/${treatment.id}`}
+                    className="block relative aspect-16/10 w-full overflow-hidden bg-slate-100 border-b border-slate-200 group"
+                  >
                     <img
                       src={treatment.image}
                       alt={treatment.name}
-                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-103"
+                      className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-103"
                     />
                     {/* Category Label */}
                     <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded text-[10px] font-bold tracking-wider text-slate-800 uppercase border border-slate-200">
-                      {treatment.category === 'laser' ? 'Láser Médico' : treatment.category === 'armonizacion' ? 'Armonización' : 'Anti-edad'}
+                      {treatment.category === 'laser' ? 'Láser Médico' : treatment.category === 'armonizacion' ? 'Armonización' : treatment.category === 'quirurgico' ? 'Quirúrgico' : 'Anti-edad'}
                     </div>
-                  </div>
+                  </Link>
 
                   {/* Card Content */}
                   <div className="p-6 space-y-4">
                     <div>
-                      <h3 className="text-lg font-extrabold text-[#0F2942] leading-snug">
-                        {treatment.name}
-                      </h3>
-                      <p className="text-xs text-[#0D9488] font-bold mt-1">
+                      <Link to={`/tratamiento/${treatment.id}`} className="hover:text-[#1D4D4F] transition-colors">
+                        <h3 className="text-lg font-extrabold text-[#181A1F] leading-snug">
+                          {treatment.name}
+                        </h3>
+                      </Link>
+                      <p className="text-xs text-[#1D4D4F] font-bold mt-1">
                         {treatment.tagline}
                       </p>
                     </div>
 
                     {/* Clinical Specs Row */}
-                    <div className="grid grid-cols-3 gap-2 py-3 px-3 bg-[#F8FAFC] rounded border border-slate-200 text-center text-xs">
+                    <div className="grid grid-cols-3 gap-2 py-3 px-3 bg-[#FAF8F5] rounded border border-slate-200 text-center text-xs">
                       <div>
                         <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-bold">
                           Duración
@@ -161,7 +167,7 @@ export const ServicesShowcase: React.FC = () => {
                       </span>
                       {treatment.indications.slice(0, 3).map((ind, i) => (
                         <div key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                          <Check size={13} className="text-[#0D9488] shrink-0 mt-0.5" />
+                          <Check size={13} className="text-[#1D4D4F] shrink-0 mt-0.5" />
                           <span>{ind}</span>
                         </div>
                       ))}
@@ -174,7 +180,7 @@ export const ServicesShowcase: React.FC = () => {
                   <div className="pt-4 border-t border-slate-200 flex items-end justify-between">
                     <div>
                       <div className="flex items-baseline gap-2">
-                        <span className="num-tabular text-2xl font-extrabold text-[#0F2942]">
+                        <span className="num-tabular text-2xl font-extrabold text-[#181A1F]">
                           {formatPrice(pricePEN, priceUSD)}
                         </span>
                         {treatment.promoPricePEN && (
@@ -188,19 +194,28 @@ export const ServicesShowcase: React.FC = () => {
                       </span>
                     </div>
 
-                    <span className="text-[10px] font-bold text-[#0D9488] uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-[#1D4D4F] uppercase tracking-wider">
                       BCP · BBVA
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openBooking(`Tratamiento: ${treatment.name}`)}
-                    className="w-full py-3 bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <span>Agendar este Tratamiento</span>
-                    <ArrowRight size={13} />
-                  </button>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      to={`/tratamiento/${treatment.id}`}
+                      className="py-3 bg-white hover:bg-slate-50 text-[#181A1F] border border-slate-300 text-xs font-bold uppercase tracking-wider rounded-md transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      <FileText size={13} />
+                      <span>Ver ficha</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => openBooking(`Tratamiento: ${treatment.name}`)}
+                      className="py-3 bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                    >
+                      <span>Agendar</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  </div>
                 </div>
               </div>
             );

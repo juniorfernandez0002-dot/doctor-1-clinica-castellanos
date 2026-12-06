@@ -1,21 +1,21 @@
-import React from 'react';
+﻿import React from 'react';
 import { Star, CheckCircle } from 'lucide-react';
 import { PATIENT_REVIEWS } from '../data/clinicData';
 
 export const PatientReviewsSection: React.FC = () => {
   return (
-    <section className="py-22 bg-[#F8FAFC] border-b border-slate-200">
+    <section className="py-22 bg-[#FAF8F5] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Opiniones de Pacientes Reales
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F2942] leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#181A1F] leading-tight">
             La Experiencia en Clínica Castellanos
           </h2>
 
@@ -59,7 +59,7 @@ export const PatientReviewsSection: React.FC = () => {
                     Paciente · {rev.age}
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-[#0D9488] bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1 border border-emerald-200">
+                <span className="text-[10px] font-bold text-[#1D4D4F] bg-[#F3EFE9] px-2 py-0.5 rounded flex items-center gap-1 border border-[#E5DFD5]">
                   <CheckCircle className="w-3 h-3" /> Verificado
                 </span>
               </div>

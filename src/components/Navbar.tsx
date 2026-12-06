@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Calendar, ChevronDown, ArrowRight } from 'lucide-react';
+import { Menu, X, Calendar, ChevronDown, ArrowRight, Percent } from 'lucide-react';
 import { BrandLogoCastellanos } from './BrandLogoCastellanos';
 import { CLINIC_TREATMENTS } from '../data/clinicData';
 import { useClinic } from '../context/ClinicContext';
@@ -54,17 +54,17 @@ export const Navbar: React.FC = () => {
         >
           <BrandLogoCastellanos className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" size={34} />
           <div className="leading-tight text-left shrink-0">
-            <span className="font-extrabold text-base sm:text-[17px] tracking-tight text-[#0F2942] block">
+            <span className="font-extrabold text-base sm:text-[17px] tracking-tight text-[#181A1F] block">
               CLÍNICA CASTELLANOS
             </span>
-            <span className="text-[10px] text-[#0D9488] block font-bold uppercase tracking-wider">
-              Medicina Estética & Láser
+            <span className="text-[10px] text-[#1D4D4F] block font-bold uppercase tracking-wider">
+              Medicina Estética &amp; Láser
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links with Dropdowns */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs font-bold text-slate-700">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-xs font-bold text-slate-700">
           {/* 1. Especialidades Dropdown */}
           <div
             className="relative"
@@ -73,9 +73,9 @@ export const Navbar: React.FC = () => {
           >
             <Link
               to="/especialidades"
-              className={`flex items-center gap-1 py-2 hover:text-[#0F2942] transition-colors whitespace-nowrap ${
+              className={`flex items-center gap-1 py-2 hover:text-[#181A1F] transition-colors whitespace-nowrap ${
                 activeDropdown === 'especialidades' || location.pathname.startsWith('/especialidades')
-                  ? 'text-[#0F2942]'
+                  ? 'text-[#181A1F]'
                   : ''
               }`}
             >
@@ -91,9 +91,9 @@ export const Navbar: React.FC = () => {
               <div className="absolute top-full left-0 w-80 bg-white rounded-lg border border-slate-200 p-2 shadow-lg text-left animate-in fade-in slide-in-from-top-1 duration-150">
                 <Link
                   to="/especialidades#dermatologia-laser"
-                  className="p-3 rounded-md hover:bg-[#F8FAFC] block transition-colors group"
+                  className="p-3 rounded-md hover:bg-[#FAF8F5] block transition-colors group"
                 >
-                  <strong className="text-xs font-bold text-[#0F2942] group-hover:text-[#0D9488] block">
+                  <strong className="text-xs font-bold text-[#181A1F] group-hover:text-[#1D4D4F] block">
                     Dermatología Láser Quirúrgica
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -103,9 +103,9 @@ export const Navbar: React.FC = () => {
 
                 <Link
                   to="/especialidades#armonizacion-facial"
-                  className="p-3 rounded-md hover:bg-[#F8FAFC] block transition-colors group"
+                  className="p-3 rounded-md hover:bg-[#FAF8F5] block transition-colors group"
                 >
-                  <strong className="text-xs font-bold text-[#0F2942] group-hover:text-[#0D9488] block">
+                  <strong className="text-xs font-bold text-[#181A1F] group-hover:text-[#1D4D4F] block">
                     Armonización Facial Tridimensional
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -115,9 +115,9 @@ export const Navbar: React.FC = () => {
 
                 <Link
                   to="/especialidades#rejuvenecimiento"
-                  className="p-3 rounded-md hover:bg-[#F8FAFC] block transition-colors group"
+                  className="p-3 rounded-md hover:bg-[#FAF8F5] block transition-colors group"
                 >
-                  <strong className="text-xs font-bold text-[#0F2942] group-hover:text-[#0D9488] block">
+                  <strong className="text-xs font-bold text-[#181A1F] group-hover:text-[#1D4D4F] block">
                     Rejuvenecimiento & Antiedad
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -128,7 +128,7 @@ export const Navbar: React.FC = () => {
                 <div className="pt-2 border-t border-slate-100">
                   <Link
                     to="/especialidades"
-                    className="p-2 rounded text-[11px] font-bold text-[#0D9488] hover:bg-teal-50 flex items-center justify-between transition-colors"
+                    className="p-2 rounded text-[11px] font-bold text-[#1D4D4F] hover:bg-[#FAF8F5] flex items-center justify-between transition-colors"
                   >
                     <span>Ver todas las especialidades</span>
                     <ArrowRight size={12} />
@@ -146,9 +146,9 @@ export const Navbar: React.FC = () => {
           >
             <Link
               to="/tratamientos"
-              className={`flex items-center gap-1 py-2 hover:text-[#0F2942] transition-colors whitespace-nowrap ${
+              className={`flex items-center gap-1 py-2 hover:text-[#181A1F] transition-colors whitespace-nowrap ${
                 activeDropdown === 'tratamientos' || location.pathname.startsWith('/tratamiento')
-                  ? 'text-[#0F2942]'
+                  ? 'text-[#181A1F]'
                   : ''
               }`}
             >
@@ -167,9 +167,9 @@ export const Navbar: React.FC = () => {
                     <Link
                       key={t.id}
                       to={`/tratamiento/${t.id}`}
-                      className="p-2.5 rounded-md hover:bg-[#F8FAFC] block transition-colors group"
+                      className="p-2.5 rounded-md hover:bg-[#FAF8F5] block transition-colors group"
                     >
-                      <strong className="text-xs font-bold text-[#0F2942] group-hover:text-[#0D9488] block truncate">
+                      <strong className="text-xs font-bold text-[#181A1F] group-hover:text-[#1D4D4F] block truncate">
                         {t.name}
                       </strong>
                       <span className="text-[10px] text-slate-500 block truncate mt-0.5">
@@ -182,7 +182,7 @@ export const Navbar: React.FC = () => {
                 <div className="pt-2 border-t border-slate-100">
                   <Link
                     to="/tratamientos"
-                    className="p-2 rounded text-[11px] font-bold text-[#0D9488] hover:bg-teal-50 flex items-center justify-between transition-colors"
+                    className="p-2 rounded text-[11px] font-bold text-[#1D4D4F] hover:bg-[#FAF8F5] flex items-center justify-between transition-colors"
                   >
                     <span>Ver catálogo completo de tratamientos ({CLINIC_TREATMENTS.length})</span>
                     <ArrowRight size={12} />
@@ -195,8 +195,8 @@ export const Navbar: React.FC = () => {
           {/* 3. Antes y Después */}
           <Link
             to="/antes-y-despues"
-            className={`py-2 hover:text-[#0F2942] transition-colors whitespace-nowrap ${
-              location.pathname === '/antes-y-despues' ? 'text-[#0F2942] border-b-2 border-[#0F2942]' : ''
+            className={`py-2 hover:text-[#181A1F] transition-colors whitespace-nowrap ${
+              location.pathname === '/antes-y-despues' ? 'text-[#181A1F] border-b-2 border-[#181A1F]' : ''
             }`}
           >
             Antes y Después
@@ -205,21 +205,40 @@ export const Navbar: React.FC = () => {
           {/* 4. Dr. Castellanos */}
           <Link
             to="/dr-adrian-castellanos"
-            className={`py-2 hover:text-[#0F2942] transition-colors whitespace-nowrap ${
-              location.pathname === '/dr-adrian-castellanos' ? 'text-[#0F2942] border-b-2 border-[#0F2942]' : ''
+            className={`py-2 hover:text-[#181A1F] transition-colors whitespace-nowrap ${
+              location.pathname === '/dr-adrian-castellanos' ? 'text-[#181A1F] border-b-2 border-[#181A1F]' : ''
             }`}
           >
             Dr. Castellanos
           </Link>
 
-          {/* 5. 12 Cuotas 0% */}
+          {/* 5. 12 Cuotas 0% — Highlighted Benefit Pill */}
           <Link
             to="/financiamiento"
-            className={`py-2 hover:text-[#0F2942] transition-colors whitespace-nowrap ${
-              location.pathname === '/financiamiento' ? 'text-[#0F2942] border-b-2 border-[#0F2942]' : ''
+            className={`group relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${
+              location.pathname === '/financiamiento'
+                ? 'bg-[#1D4D4F] text-white border-[#1D4D4F] shadow-xs'
+                : 'bg-[#F3EFE9] hover:bg-[#EAE3D7] text-[#181A1F] border-[#D4C3A3] hover:border-[#A68557] shadow-[0_1px_6px_rgba(166,133,87,0.14)]'
             }`}
           >
-            12 Cuotas 0%
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+            />
+            <Percent
+              size={12}
+              className={location.pathname === '/financiamiento' ? 'text-[#D8B98A] shrink-0' : 'text-[#8A6B3F] shrink-0'}
+            />
+            <span className="relative font-extrabold">12 Cuotas</span>
+            <span
+              className={`relative px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase tracking-wider ${
+                location.pathname === '/financiamiento'
+                  ? 'bg-[#A68557] text-white'
+                  : 'bg-[#1D4D4F] text-white'
+              }`}
+            >
+              0% Interés
+            </span>
           </Link>
 
           {/* 6. Sedes Dropdown */}
@@ -230,8 +249,8 @@ export const Navbar: React.FC = () => {
           >
             <Link
               to="/sedes"
-              className={`flex items-center gap-1 py-2 hover:text-[#0F2942] transition-colors whitespace-nowrap ${
-                activeDropdown === 'sedes' || location.pathname === '/sedes' ? 'text-[#0F2942]' : ''
+              className={`flex items-center gap-1 py-2 hover:text-[#181A1F] transition-colors whitespace-nowrap ${
+                activeDropdown === 'sedes' || location.pathname === '/sedes' ? 'text-[#181A1F]' : ''
               }`}
             >
               <span>Sedes</span>
@@ -245,9 +264,9 @@ export const Navbar: React.FC = () => {
               <div className="absolute top-full right-0 w-72 bg-white rounded-lg border border-slate-200 p-2 shadow-lg text-left animate-in fade-in slide-in-from-top-1 duration-150">
                 <Link
                   to="/sedes#miraflores"
-                  className="p-3 rounded-md hover:bg-[#F8FAFC] block transition-colors group"
+                  className="p-3 rounded-md hover:bg-[#FAF8F5] block transition-colors group"
                 >
-                  <strong className="text-xs font-bold text-[#0F2942] group-hover:text-[#0D9488] block">
+                  <strong className="text-xs font-bold text-[#181A1F] group-hover:text-[#1D4D4F] block">
                     Sede Miraflores (Piso 10)
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -257,9 +276,9 @@ export const Navbar: React.FC = () => {
 
                 <Link
                   to="/sedes#san-isidro"
-                  className="p-3 rounded-md hover:bg-[#F8FAFC] block transition-colors group"
+                  className="p-3 rounded-md hover:bg-[#FAF8F5] block transition-colors group"
                 >
-                  <strong className="text-xs font-bold text-[#0F2942] group-hover:text-[#0D9488] block">
+                  <strong className="text-xs font-bold text-[#181A1F] group-hover:text-[#1D4D4F] block">
                     Sede San Isidro (El Golf)
                   </strong>
                   <span className="text-[11px] text-slate-500 block mt-0.5">
@@ -270,7 +289,7 @@ export const Navbar: React.FC = () => {
                 <div className="pt-2 border-t border-slate-100">
                   <Link
                     to="/sedes"
-                    className="p-2 rounded text-[11px] font-bold text-[#0D9488] hover:bg-teal-50 flex items-center justify-between transition-colors"
+                    className="p-2 rounded text-[11px] font-bold text-[#1D4D4F] hover:bg-[#FAF8F5] flex items-center justify-between transition-colors"
                   >
                     <span>Ver información de ambas sedes</span>
                     <ArrowRight size={12} />
@@ -287,7 +306,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => openBooking('Consulta Médica de Valoración')}
-            className="px-4 py-2 rounded-md bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold tracking-wide transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+            className="px-4 py-2 rounded-md bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold tracking-wide transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
           >
             <Calendar size={13} />
             <span>Agendar Cita</span>
@@ -311,43 +330,49 @@ export const Navbar: React.FC = () => {
           <nav className="flex flex-col space-y-3 text-sm font-bold text-slate-800">
             <Link
               to="/"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="py-1 hover:text-[#181A1F] transition-colors"
             >
               Inicio
             </Link>
             <Link
               to="/especialidades"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="py-1 hover:text-[#181A1F] transition-colors"
             >
               Especialidades Médicas
             </Link>
             <Link
               to="/tratamientos"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="py-1 hover:text-[#181A1F] transition-colors"
             >
               Tratamientos & Dermatología Láser
             </Link>
             <Link
               to="/antes-y-despues"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="py-1 hover:text-[#181A1F] transition-colors"
             >
               Casos Clínicos de Antes y Después
             </Link>
             <Link
               to="/dr-adrian-castellanos"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="py-1 hover:text-[#181A1F] transition-colors"
             >
               Dr. Adrián Castellanos (Especialista)
             </Link>
             <Link
               to="/financiamiento"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="px-3.5 py-2.5 rounded-lg bg-[#F3EFE9] border border-[#D4C3A3] text-[#181A1F] flex items-center justify-between gap-2 transition-colors"
             >
-              12 Cuotas Sin Intereses (BCP, BBVA)
+              <span className="inline-flex items-center gap-2 font-extrabold">
+                <Percent size={14} className="text-[#8A6B3F]" />
+                <span>Financia en 12 Cuotas</span>
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-[#1D4D4F] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                0% Interés
+              </span>
             </Link>
             <Link
               to="/sedes"
-              className="py-1 hover:text-[#0F2942] transition-colors"
+              className="py-1 hover:text-[#181A1F] transition-colors"
             >
               Sedes: Miraflores & San Isidro
             </Link>
@@ -360,7 +385,7 @@ export const Navbar: React.FC = () => {
                 setMobileMenuOpen(false);
                 openBooking('Consulta Médica de Valoración');
               }}
-              className="w-full py-2.5 px-4 rounded-md bg-[#0F2942] text-white text-xs font-bold text-center"
+              className="w-full py-2.5 px-4 rounded-md bg-[#181A1F] text-white text-xs font-bold text-center"
             >
               Agendar Cita de Valoración
             </button>

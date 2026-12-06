@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ClinicProvider } from './context/ClinicContext';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -22,7 +22,7 @@ export const App: React.FC = () => {
     <ClinicProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] selection:bg-[#0F2942] selection:text-white font-sans flex flex-col justify-between">
+        <div className="min-h-screen bg-[#FAF8F5] text-[#181A1F] selection:bg-[#181A1F] selection:text-white font-sans flex flex-col justify-between">
           <Navbar />
 
           <main className="flex-1">

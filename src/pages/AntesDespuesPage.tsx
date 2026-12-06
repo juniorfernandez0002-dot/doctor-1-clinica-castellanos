@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BeforeAfterInteractive } from '../components/BeforeAfterInteractive';
 import { ShieldCheck, CheckCircle2, Calendar } from 'lucide-react';
 import { useClinic } from '../context/ClinicContext';
@@ -7,19 +7,19 @@ export const AntesDespuesPage: React.FC = () => {
   const { openBooking } = useClinic();
 
   return (
-    <div className="pt-24 pb-20 bg-[#F8FAFC]">
+    <div className="pt-24 pb-20 bg-[#FAF8F5]">
       {/* Header */}
       <section className="bg-white border-b border-slate-200 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Portafolio Clínico Verificado
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2942] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#181A1F] tracking-tight">
             Casos Clínicos de Antes y Después
           </h1>
 
@@ -37,9 +37,9 @@ export const AntesDespuesPage: React.FC = () => {
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            <div className="p-6 rounded-lg bg-[#F8FAFC] border border-slate-200 space-y-2">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F2942]">
-                <ShieldCheck size={18} className="text-[#0D9488]" />
+            <div className="p-6 rounded-lg bg-[#FAF8F5] border border-slate-200 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#181A1F]">
+                <ShieldCheck size={18} className="text-[#1D4D4F]" />
                 <span>Consentimiento Informado</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -47,9 +47,9 @@ export const AntesDespuesPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-lg bg-[#F8FAFC] border border-slate-200 space-y-2">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F2942]">
-                <CheckCircle2 size={18} className="text-[#0D9488]" />
+            <div className="p-6 rounded-lg bg-[#FAF8F5] border border-slate-200 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#181A1F]">
+                <CheckCircle2 size={18} className="text-[#1D4D4F]" />
                 <span>Cero Retoque Digital</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -57,9 +57,9 @@ export const AntesDespuesPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-lg bg-[#F8FAFC] border border-slate-200 space-y-2">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#0F2942]">
-                <Calendar size={18} className="text-[#0D9488]" />
+            <div className="p-6 rounded-lg bg-[#FAF8F5] border border-slate-200 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#181A1F]">
+                <Calendar size={18} className="text-[#1D4D4F]" />
                 <span>Evaluación Personalizada</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -72,7 +72,7 @@ export const AntesDespuesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openBooking('Consulta para Valoración de Caso Clínico')}
-              className="px-7 py-3.5 bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer"
+              className="px-7 py-3.5 bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer"
             >
               Solicitar Consulta de Valoración Presencial
             </button>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Search, Calendar } from 'lucide-react';
 import { CLINIC_TREATMENTS } from '../data/clinicData';
@@ -21,19 +21,19 @@ export const TratamientosPage: React.FC = () => {
   });
 
   return (
-    <div className="pt-24 pb-20 bg-[#F8FAFC]">
+    <div className="pt-24 pb-20 bg-[#FAF8F5]">
       {/* Header */}
       <section className="bg-white border-b border-slate-200 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
-            <span className="text-[11px] font-bold tracking-wider text-[#0D9488] uppercase">
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
+            <span className="text-[11px] font-bold tracking-wider text-[#1D4D4F] uppercase">
               Catálogo Clínico Oficial
             </span>
-            <span className="w-5 h-0.5 bg-[#0D9488]"></span>
+            <span className="w-5 h-0.5 bg-[#1D4D4F]"></span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2942] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#181A1F] tracking-tight">
             Tratamientos Médicos & Dermatología Láser
           </h1>
 
@@ -51,7 +51,7 @@ export const TratamientosPage: React.FC = () => {
                 placeholder="Buscar tratamiento (ej. acné, rinomodelación, botox, láser...)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0F2942]"
+                className="w-full pl-10 pr-4 py-3 bg-[#FAF8F5] border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#181A1F]"
               />
             </div>
 
@@ -61,7 +61,7 @@ export const TratamientosPage: React.FC = () => {
                 onClick={() => setFilter('all')}
                 className={`px-4 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer ${
                   filter === 'all'
-                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    ? 'bg-[#181A1F] text-white border-[#181A1F]'
                     : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
                 }`}
               >
@@ -72,7 +72,7 @@ export const TratamientosPage: React.FC = () => {
                 onClick={() => setFilter('laser')}
                 className={`px-4 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer ${
                   filter === 'laser'
-                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    ? 'bg-[#181A1F] text-white border-[#181A1F]'
                     : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
                 }`}
               >
@@ -83,7 +83,7 @@ export const TratamientosPage: React.FC = () => {
                 onClick={() => setFilter('armonizacion')}
                 className={`px-4 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer ${
                   filter === 'armonizacion'
-                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    ? 'bg-[#181A1F] text-white border-[#181A1F]'
                     : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
                 }`}
               >
@@ -94,7 +94,7 @@ export const TratamientosPage: React.FC = () => {
                 onClick={() => setFilter('antiedad')}
                 className={`px-4 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer ${
                   filter === 'antiedad'
-                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    ? 'bg-[#181A1F] text-white border-[#181A1F]'
                     : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
                 }`}
               >
@@ -120,7 +120,7 @@ export const TratamientosPage: React.FC = () => {
             return (
               <div
                 key={treatment.id}
-                className="bg-white rounded-lg border border-slate-200 hover:border-[#0F2942] transition-colors flex flex-col justify-between overflow-hidden text-left"
+                className="bg-white rounded-lg border border-slate-200 hover:border-[#181A1F] transition-colors flex flex-col justify-between overflow-hidden text-left"
               >
                 <div>
                   <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
@@ -140,15 +140,15 @@ export const TratamientosPage: React.FC = () => {
 
                   <div className="p-6 space-y-4">
                     <div>
-                      <h3 className="text-lg font-extrabold text-[#0F2942] leading-snug">
+                      <h3 className="text-lg font-extrabold text-[#181A1F] leading-snug">
                         {treatment.name}
                       </h3>
-                      <p className="text-xs text-[#0D9488] font-bold mt-1">
+                      <p className="text-xs text-[#1D4D4F] font-bold mt-1">
                         {treatment.tagline}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 py-3 px-3 bg-[#F8FAFC] rounded border border-slate-200 text-center text-xs">
+                    <div className="grid grid-cols-3 gap-2 py-3 px-3 bg-[#FAF8F5] rounded border border-slate-200 text-center text-xs">
                       <div>
                         <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-bold">
                           Duración
@@ -181,7 +181,7 @@ export const TratamientosPage: React.FC = () => {
                       </span>
                       {treatment.indications.slice(0, 3).map((ind, i) => (
                         <div key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                          <Check size={13} className="text-[#0D9488] shrink-0 mt-0.5" />
+                          <Check size={13} className="text-[#1D4D4F] shrink-0 mt-0.5" />
                           <span>{ind}</span>
                         </div>
                       ))}
@@ -193,7 +193,7 @@ export const TratamientosPage: React.FC = () => {
                   <div className="pt-4 border-t border-slate-200 flex items-end justify-between">
                     <div>
                       <div className="flex items-baseline gap-2">
-                        <span className="num-tabular text-2xl font-extrabold text-[#0F2942]">
+                        <span className="num-tabular text-2xl font-extrabold text-[#181A1F]">
                           {formatPrice(pricePEN, priceUSD)}
                         </span>
                         {treatment.promoPricePEN && (
@@ -207,7 +207,7 @@ export const TratamientosPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <span className="text-[10px] font-bold text-[#0D9488] uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-[#1D4D4F] uppercase tracking-wider">
                       BCP · BBVA
                     </span>
                   </div>
@@ -215,7 +215,7 @@ export const TratamientosPage: React.FC = () => {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       to={`/tratamiento/${treatment.id}`}
-                      className="py-2.5 px-3 border border-slate-300 hover:border-[#0F2942] text-slate-800 hover:text-[#0F2942] text-xs font-bold uppercase tracking-wider rounded-md transition-colors text-center"
+                      className="py-2.5 px-3 border border-slate-300 hover:border-[#181A1F] text-slate-800 hover:text-[#181A1F] text-xs font-bold uppercase tracking-wider rounded-md transition-colors text-center"
                     >
                       Ver Ficha Técnica
                     </Link>
@@ -223,7 +223,7 @@ export const TratamientosPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openBooking(`Tratamiento: ${treatment.name}`)}
-                      className="py-2.5 px-3 bg-[#0F2942] hover:bg-[#1E3A8A] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5"
+                      className="py-2.5 px-3 bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5"
                     >
                       <Calendar size={13} />
                       <span>Agendar</span>

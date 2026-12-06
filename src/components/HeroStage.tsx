@@ -1,5 +1,14 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  type Variants,
+} from 'framer-motion';
 import {
   Calendar,
   ArrowRight,
@@ -21,98 +30,220 @@ interface FlagshipCampaignSlide {
   kicker: string;
   headlineLead: string;
   headlineHighlight: string;
-  headlineEnd: string;
   subHeadline: string;
   tag: string;
   ctaText: string;
   treatmentName: string;
-  leftImg: string;
-  rightImg: string;
+  primaryImg: string;
   link: string;
 }
+
+const SLIDE_DURATION_MS = 6500;
+const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
 
 const CAMPAIGN_SLIDES: FlagshipCampaignSlide[] = [
   {
     id: 'laser-co2',
     badge: 'TECNOLOGÍA LÁSER FDA',
     kicker: 'CLÍNICA CASTELLANOS · MIRAFLORES & SAN ISIDRO',
-    headlineLead: 'LA CIENCIA DE LA ',
+    headlineLead: 'LA CIENCIA DE LA',
     headlineHighlight: 'BELLEZA NATURAL',
-    headlineEnd: '',
     subHeadline:
       'Láser CO2 Fraccionado UltraPulse para secuelas de acné y manchas rebeldes. Resultados médicos profundos dirigidos personalmente por el Dr. Adrián Castellanos.',
     tag: '12 Cuotas Sin Intereses con BCP, BBVA, Interbank y Scotiabank',
     ctaText: 'AGENDAR VALORACIÓN LÁSER',
-    treatmentName: 'Láser CO2 Fraccionado UltraPulse',
-    leftImg: '/images/clinic/laser-co2.jpg',
-    rightImg: '/images/clinic/clinic-interior.jpg',
-    link: '/tratamiento/laser-co2-fraccionado',
+    treatmentName: 'Láser CO2 Fraccionado UltraPulse 4D',
+    primaryImg: '/images/clinic/hero-laser-co2.jpg',
+    link: '/tratamiento/laser-co2-ultrapulse',
   },
   {
     id: 'rinomodelacion-3d',
     badge: 'PROCEDIMIENTO EN 20 MINUTOS',
     kicker: 'PERFILADO FACIAL MÉDICO · SIN CIRUGÍA',
-    headlineLead: 'RINOMODELACIÓN 3D & ',
-    headlineHighlight: 'ARMONÍA FACIAL',
-    headlineEnd: '',
+    headlineLead: 'RINOMODELACIÓN 3D',
+    headlineHighlight: 'Y ARMONÍA FACIAL',
     subHeadline:
       'Rectificación de giba y proyección nasal con Ácido Hialurónico de alta cohesividad. Insumos 100% sellados abiertos exclusivamente en tu presencia.',
     tag: 'Sin reposo prolongado · Retorno inmediato a tus actividades',
     ctaText: 'AGENDAR RINOMODELACIÓN',
     treatmentName: 'Rinomodelación Avanzada No Quirúrgica',
-    leftImg: '/images/clinic/rinomodelacion.jpg',
-    rightImg: '/images/clinic/doctor-consultation.jpg',
-    link: '/tratamiento/rinomodelacion-3d',
+    primaryImg: '/images/clinic/hero-rinomodelacion.jpg',
+    link: '/tratamiento/rinomodelacion-avanzada',
   },
   {
     id: 'morpheus-lifting',
     badge: 'BIOESTIMULACIÓN TISULAR',
     kicker: 'TENSADO SUBDERMAL · EFECTO LIFTING',
-    headlineLead: 'FIRMEZA Y COLÁGENO ',
+    headlineLead: 'FIRMEZA Y COLÁGENO',
     headlineHighlight: 'SIN QUIRÓFANO',
-    headlineEnd: '',
     subHeadline:
       'Morpheus8 radiofrecuencia combinada con Radiesse y Sculptra. Redensificación dérmica que rejuvenece tu rostro respetando tu fisonomía natural.',
     tag: 'Director Médico: Dr. Adrián Castellanos · CMP 74819 · RNE 38291',
     ctaText: 'AGENDAR VALORACIÓN TISULAR',
-    treatmentName: 'Morpheus8 RF Fraccionada & Lifting',
-    leftImg: '/images/clinic/armonizacion-facial.jpg',
-    rightImg: '/images/clinic/doctor-portrait.jpg',
+    treatmentName: 'Tensado Ultrasónico HIFU 7D & Morpheus8',
+    primaryImg: '/images/clinic/hero-morpheus8.jpg',
     link: '/tratamiento/morpheus8-hifu7d',
   },
 ];
 
+const slideBackdropVariants: Variants = {
+  enter: (dir: number) => ({
+    opacity: 0.35,
+    clipPath: dir >= 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)',
+    scale: 1.09,
+    x: dir >= 0 ? 44 : -44,
+  }),
+  center: {
+    opacity: 1,
+    clipPath: 'inset(0% 0% 0% 0%)',
+    scale: 1.01,
+    x: 0,
+    transition: {
+      clipPath: { duration: 0.85, ease: LUXURY_EASE },
+      opacity: { duration: 0.55, ease: 'easeOut' },
+      scale: { duration: 6.8, ease: 'easeOut' },
+      x: { duration: 1.05, ease: LUXURY_EASE },
+    },
+  },
+  exit: (dir: number) => ({
+    opacity: 0.25,
+    scale: 0.97,
+    x: dir >= 0 ? -36 : 36,
+    transition: {
+      duration: 0.7,
+      ease: LUXURY_EASE,
+    },
+  }),
+};
+
+const copyContainerVariants: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.08,
+    },
+  },
+  exit: {
+    transition: {
+      staggerChildren: 0.03,
+      staggerDirection: -1,
+    },
+  },
+};
+
+const maskedLineVariants: Variants = {
+  hidden: { y: '115%', opacity: 0 },
+  show: {
+    y: '0%',
+    opacity: 1,
+    transition: { duration: 0.65, ease: LUXURY_EASE },
+  },
+  exit: {
+    y: '-80%',
+    opacity: 0,
+    transition: { duration: 0.25, ease: 'easeIn' },
+  },
+};
+
+const hairlineVariants: Variants = {
+  hidden: { scaleX: 0, opacity: 0 },
+  show: {
+    scaleX: 1,
+    opacity: 1,
+    transition: { duration: 0.65, delay: 0.1, ease: LUXURY_EASE },
+  },
+  exit: {
+    scaleX: 0,
+    opacity: 0,
+    transition: { duration: 0.2, ease: 'easeIn' },
+  },
+};
+
+const copyItemVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: LUXURY_EASE },
+  },
+  exit: {
+    opacity: 0,
+    y: -10,
+    transition: { duration: 0.22, ease: 'easeIn' },
+  },
+};
+
 export const HeroStage: React.FC = () => {
   const { openBooking, buildWhatsAppUrl } = useClinic();
   const navigate = useNavigate();
+  const heroStageRef = useRef<HTMLDivElement>(null);
 
-  const [slideIdx, setSlideIdx] = useState(0);
+  const [[slideIdx, direction], setSlideState] = useState<[number, number]>([0, 1]);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Quick booking state
   const [selectedTreatment, setSelectedTreatment] = useState(CLINIC_TREATMENTS[0].name);
-  const [selectedSede, setSelectedSede] = useState('Miraflores · Av. José Larco 1020 (Piso 10)');
+  const [selectedSede, setSelectedSede] = useState('Torre Médica Miraflores, Piso 10');
   const [selectedTurno, setSelectedTurno] = useState('Mañana (9:00 am – 1:00 pm)');
+
+  // Subtle optical parallax on pointer movement and vertical scroll
+  const rawPointerX = useMotionValue(0);
+  const rawPointerY = useMotionValue(0);
+  const smoothPointerX = useSpring(rawPointerX, { stiffness: 65, damping: 24, mass: 0.6 });
+  const smoothPointerY = useSpring(rawPointerY, { stiffness: 65, damping: 24, mass: 0.6 });
+  const bgShiftX = useTransform(smoothPointerX, [-0.5, 0.5], [14, -14]);
+  const bgShiftY = useTransform(smoothPointerY, [-0.5, 0.5], [9, -9]);
+
+  const { scrollYProgress } = useScroll({
+    target: heroStageRef,
+    offset: ['start start', 'end start'],
+  });
+  const scrollParallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % CAMPAIGN_SLIDES.length);
-    }, 7000);
+      setSlideState(([prev]) => [(prev + 1) % CAMPAIGN_SLIDES.length, 1]);
+    }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
   }, [isPaused]);
+
+  const stepSlide = (delta: number) => {
+    setSlideState(([prev]) => [
+      (prev + delta + CAMPAIGN_SLIDES.length) % CAMPAIGN_SLIDES.length,
+      delta,
+    ]);
+  };
+
+  const jumpToSlide = (targetIdx: number) => {
+    if (targetIdx === slideIdx) return;
+    const dir = targetIdx > slideIdx ? 1 : -1;
+    setSlideState([targetIdx, dir]);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    rawPointerX.set((e.clientX - rect.left) / rect.width - 0.5);
+    rawPointerY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    setIsPaused(false);
+    rawPointerX.set(0);
+    rawPointerY.set(0);
+  };
 
   const active = CAMPAIGN_SLIDES[slideIdx];
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    openBooking(selectedTreatment);
+    openBooking(`${selectedTreatment} (${selectedSede} · ${selectedTurno})`);
   };
 
   const handleWhatsAppBooking = () => {
-    const sedeShort = selectedSede.split('·')[0].trim();
+    const sedeShort = selectedSede.split(',')[0].trim();
     const url = buildWhatsAppUrl(
-      `Hola Dr. Adrián Castellanos, deseo agendar una valoración médica presencial para "${selectedTreatment}" en la sede de ${sedeShort} en turno ${selectedTurno}.`
+      `Hola Dr. Adrián Castellanos, deseo agendar una valoración médica presencial para "${selectedTreatment}" en ${sedeShort} en turno ${selectedTurno}.`
     );
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -121,147 +252,212 @@ export const HeroStage: React.FC = () => {
     <section
       id="inicio"
       aria-label="Campaña Principal Clínica Castellanos"
-      className="relative bg-[#FAF9F7] pb-10 sm:pb-14 pt-17 overflow-hidden text-left"
+      className="relative bg-[#FAF8F5] pb-10 sm:pb-14 pt-17 overflow-hidden text-left"
       onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseLeave={handleMouseLeave}
     >
-      {/* 1. MONUMENTAL DUAL-PHOTO MEDICAL CAMPAIGN THEATER */}
-      <div className="relative h-[480px] sm:h-[530px] lg:h-[560px] w-full overflow-hidden bg-[#071322]">
-        {/* Split Photography Layer */}
-        <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2">
-          {/* Left Clinical Frame */}
-          <div className="relative overflow-hidden h-full">
-            <img
-              key={`left-${active.id}`}
-              src={active.leftImg}
-              alt={active.headlineLead}
-              className="w-full h-full object-cover transition-transform duration-1000 scale-102"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071322]/92 via-[#071322]/65 to-[#071322]/40" />
-          </div>
+      {/* 1. FULL-BLEED KINETIC EDITORIAL HERO */}
+      <div
+        ref={heroStageRef}
+        onMouseMove={handleMouseMove}
+        className="relative w-full min-h-[550px] lg:min-h-[620px] bg-[#141619] overflow-hidden flex items-center"
+      >
+        {/* Parallax Camera Layer holding directional curtain transitions */}
+        <motion.div
+          style={{ x: bgShiftX, y: bgShiftY }}
+          className="absolute -inset-4 pointer-events-none"
+        >
+          <motion.div style={{ y: scrollParallaxY }} className="relative w-full h-full">
+            <AnimatePresence initial={false} custom={direction}>
+              <motion.img
+                key={active.id}
+                custom={direction}
+                variants={slideBackdropVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                src={active.primaryImg}
+                alt={active.treatmentName}
+                className="absolute inset-0 w-full h-full object-cover object-[72%_30%] lg:object-center will-change-transform"
+              />
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
 
-          {/* Right Clinical Frame */}
-          <div className="hidden md:block relative overflow-hidden h-full">
-            <img
-              key={`right-${active.id}`}
-              src={active.rightImg}
-              alt={active.kicker}
-              className="w-full h-full object-cover transition-transform duration-1000 scale-102"
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-[#071322]/90 via-[#071322]/50 to-[#071322]/20" />
-          </div>
-        </div>
-
-        {/* Diagonal Light Divider Accent on Desktop */}
+        {/* Directional Left Editorial Scrim + subtle vignette */}
         <div
           aria-hidden="true"
-          className="hidden md:block absolute inset-y-0 left-1/2 -translate-x-4 w-8 bg-white/10 -skew-x-12 backdrop-blur-[1px] pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-[#141619]/92 via-[#141619]/70 to-[#141619]/35 lg:from-[#141619]/90 lg:via-[#141619]/52 lg:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#141619]/65 to-transparent"
         />
 
-        {/* Foreground Monumental Copy */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-full flex flex-col justify-center pb-12 sm:pb-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10">
-            {/* Left Bold Title & Category Tag */}
-            <div className="lg:col-span-7 space-y-3.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#0D9488] text-white text-[10px] font-extrabold uppercase tracking-widest shadow-xs">
-                <ShieldCheck size={12} />
-                <span>{active.badge}</span>
-              </span>
+        {/* Staggered Masked Editorial Typography */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-28">
+          <div className="lg:max-w-xl">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={`copy-${active.id}`}
+                variants={copyContainerVariants}
+                initial="hidden"
+                animate="show"
+                exit="exit"
+                className="space-y-4"
+              >
+                <motion.div variants={copyItemVariants} className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#1D4D4F] text-white text-[10px] font-extrabold uppercase tracking-widest shadow-xs">
+                    <ShieldCheck size={12} />
+                    <span>{active.badge}</span>
+                  </span>
+                  <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-slate-300">
+                    {active.kicker}
+                  </span>
+                </motion.div>
 
-              <h1 className="uppercase leading-[0.94] tracking-tight drop-shadow-md">
-                <span
-                  style={{ color: '#FFFFFF' }}
-                  className="block text-3xl sm:text-5xl lg:text-[54px] font-extrabold !text-white"
+                {/* Animated Champagne Accent Hairline */}
+                <motion.div
+                  variants={hairlineVariants}
+                  style={{ transformOrigin: '0% 50%' }}
+                  className="h-[1.5px] w-20 bg-gradient-to-r from-[#D8B98A] via-[#D8B98A]/60 to-transparent"
+                />
+
+                <h1 className="uppercase leading-[0.96] tracking-tight space-y-1">
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      variants={maskedLineVariants}
+                      className="block text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white"
+                    >
+                      {active.headlineLead}
+                    </motion.span>
+                  </span>
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      variants={maskedLineVariants}
+                      className="block text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#D8B98A]"
+                    >
+                      {active.headlineHighlight}
+                    </motion.span>
+                  </span>
+                </h1>
+
+                <motion.p
+                  variants={copyItemVariants}
+                  className="text-sm sm:text-base text-slate-200 font-normal leading-relaxed max-w-lg"
                 >
-                  {active.headlineLead}
-                </span>
-                <span className="block text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#2DD4BF]">
-                  {active.headlineHighlight}
-                </span>
-              </h1>
+                  {active.subHeadline}
+                </motion.p>
 
-              <p className="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-teal-200/90 drop-shadow-xs">
-                {active.kicker}
-              </p>
-            </div>
-
-            {/* Right Promise & Direct Action Group */}
-            <div className="lg:col-span-5 lg:text-right flex flex-col lg:items-end space-y-4">
-              <p className="text-sm sm:text-base lg:text-[17px] text-slate-100 font-medium leading-relaxed max-w-md drop-shadow">
-                {active.subHeadline}
-              </p>
-
-              <span className="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/20 text-[11px] font-semibold text-white">
-                {active.tag}
-              </span>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => openBooking(active.treatmentName)}
-                  className="px-6 py-3.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-colors cursor-pointer flex items-center gap-2"
+                <motion.p
+                  variants={copyItemVariants}
+                  className="text-xs font-semibold text-[#D8B98A] tracking-wide"
                 >
-                  <Calendar size={14} />
-                  <span>{active.ctaText}</span>
-                  <ArrowRight size={14} />
-                </button>
+                  {active.tag}
+                </motion.p>
 
-                <button
-                  type="button"
-                  onClick={() => navigate(active.link)}
-                  className="px-5 py-3.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs uppercase tracking-wider backdrop-blur-xs border border-white/25 transition-colors cursor-pointer"
-                >
-                  Ver Ficha Médica
-                </button>
-              </div>
-            </div>
+                <motion.div variants={copyItemVariants} className="flex flex-wrap items-center gap-3 pt-2">
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -2, scale: 1.015 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+                    onClick={() => openBooking(active.treatmentName)}
+                    className="group relative overflow-hidden px-6 py-3.5 rounded-md bg-[#1D4D4F] hover:bg-[#163B3D] text-white font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-2 shadow-md"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                    />
+                    <Calendar size={14} />
+                    <span>{active.ctaText}</span>
+                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </motion.button>
+
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+                    onClick={() => navigate(active.link)}
+                    className="px-5 py-3.5 rounded-md bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/35 backdrop-blur-xs transition-colors cursor-pointer"
+                  >
+                    Ver Ficha Médica
+                  </motion.button>
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
-        {/* Carousel Arrow Controls */}
-        <button
+        {/* Kinetic Carousel Arrow Controls */}
+        <motion.button
           type="button"
-          onClick={() => setSlideIdx((p) => (p - 1 + CAMPAIGN_SLIDES.length) % CAMPAIGN_SLIDES.length)}
+          whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,0,0,0.65)' }}
+          whileTap={{ scale: 0.94 }}
+          onClick={() => stepSlide(-1)}
           aria-label="Campaña anterior"
-          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white items-center justify-center transition-colors cursor-pointer border border-white/20"
+          className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 text-white items-center justify-center cursor-pointer border border-white/25 backdrop-blur-xs"
         >
           <ChevronLeft className="w-5 h-5" />
-        </button>
-        <button
+        </motion.button>
+        <motion.button
           type="button"
-          onClick={() => setSlideIdx((p) => (p + 1) % CAMPAIGN_SLIDES.length)}
+          whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,0,0,0.65)' }}
+          whileTap={{ scale: 0.94 }}
+          onClick={() => stepSlide(1)}
           aria-label="Siguiente campaña"
-          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white items-center justify-center transition-colors cursor-pointer border border-white/20"
+          className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 text-white items-center justify-center cursor-pointer border border-white/25 backdrop-blur-xs"
         >
           <ChevronRight className="w-5 h-5" />
-        </button>
+        </motion.button>
 
-        {/* Carousel Slide Indicators */}
-        <div className="absolute bottom-16 sm:bottom-18 inset-x-0 z-20 flex items-center justify-center gap-2">
-          {CAMPAIGN_SLIDES.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setSlideIdx(idx)}
-              aria-label={`Ir a ${s.headlineLead}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === slideIdx ? 'w-8 bg-[#2DD4BF]' : 'w-2 bg-white/60 hover:bg-white'
-              }`}
-            />
-          ))}
+        {/* Minimal Hairline Progress Indicators (No Boxes or Tab Pills) */}
+        <div className="absolute bottom-14 sm:bottom-16 inset-x-0 z-20 flex items-center justify-center gap-2.5">
+          {CAMPAIGN_SLIDES.map((s, idx) => {
+            const isActive = idx === slideIdx;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => jumpToSlide(idx)}
+                aria-label={`Ir a ${s.headlineLead}`}
+                className={`relative h-[3px] rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
+                  isActive ? 'w-12 bg-white/30' : 'w-4 bg-white/30 hover:bg-white/60'
+                }`}
+              >
+                {isActive && !isPaused && (
+                  <motion.span
+                    key={`progress-${slideIdx}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
+                    style={{ transformOrigin: '0% 50%' }}
+                    className="absolute inset-0 bg-[#D8B98A]"
+                  />
+                )}
+                {isActive && isPaused && (
+                  <span className="absolute inset-0 bg-[#D8B98A]" />
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* 2. FLOATING ELEVATED CLINICAL APPOINTMENT BAR (Overlapping Hero Bottom) */}
+      {/* 2. FLOATING ELEVATED CLINICAL APPOINTMENT BAR */}
       <div className="relative z-30 max-w-6xl mx-auto px-4 sm:px-6 -mt-10 sm:-mt-12">
-        <form
+        <motion.form
           id="clinical-booking-bar"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.2, ease: LUXURY_EASE }}
           onSubmit={handleBookingSubmit}
-          className="bg-white rounded-2xl shadow-[0_16px_45px_rgba(7,19,34,0.14)] border border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 items-stretch divide-y sm:divide-y-0 lg:divide-x divide-slate-200"
+          className="bg-white rounded-2xl shadow-[0_16px_45px_rgba(24,26,31,0.1)] border border-[#E5DFD5] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 items-stretch divide-y sm:divide-y-0 lg:divide-x divide-[#E5DFD5]"
         >
           {/* 1. Tratamiento o Inquietud */}
           <div className="lg:col-span-4 px-4 py-3.5 flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-[#0D9488] shrink-0" />
+            <Sparkles className="w-5 h-5 text-[#1D4D4F] shrink-0" />
             <div className="min-w-0 flex-1">
               <label htmlFor="hero-treatment-choice" className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">
                 Tratamiento o Inquietud
@@ -270,7 +466,7 @@ export const HeroStage: React.FC = () => {
                 id="hero-treatment-choice"
                 value={selectedTreatment}
                 onChange={(e) => setSelectedTreatment(e.target.value)}
-                className="w-full text-xs sm:text-sm font-extrabold text-[#071322] bg-transparent focus:outline-none cursor-pointer truncate"
+                className="w-full text-xs sm:text-sm font-extrabold text-[#181A1F] bg-transparent focus:outline-none cursor-pointer truncate"
               >
                 {CLINIC_TREATMENTS.map((t) => (
                   <option key={t.id} value={t.name}>
@@ -278,7 +474,7 @@ export const HeroStage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <span className="text-[10px] text-[#0D9488] font-bold block truncate">
+              <span className="text-[10px] text-[#1D4D4F] font-bold block truncate">
                 Tecnología FDA · Insumos Sellados
               </span>
             </div>
@@ -286,7 +482,7 @@ export const HeroStage: React.FC = () => {
 
           {/* 2. Sede de Atención en Lima */}
           <div className="lg:col-span-2 px-3.5 py-3.5 flex items-center gap-2.5">
-            <MapPin className="w-5 h-5 text-[#0D9488] shrink-0" />
+            <MapPin className="w-5 h-5 text-[#1D4D4F] shrink-0" />
             <div className="min-w-0 flex-1">
               <label htmlFor="hero-sede-choice" className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">
                 Sede en Lima
@@ -295,12 +491,12 @@ export const HeroStage: React.FC = () => {
                 id="hero-sede-choice"
                 value={selectedSede}
                 onChange={(e) => setSelectedSede(e.target.value)}
-                className="w-full text-xs sm:text-sm font-extrabold text-[#071322] bg-transparent focus:outline-none cursor-pointer truncate"
+                className="w-full text-xs sm:text-sm font-extrabold text-[#181A1F] bg-transparent focus:outline-none cursor-pointer truncate"
               >
-                <option value="Miraflores · Av. Larco 1020 (Piso 10)">
+                <option value="Torre Médica Miraflores, Piso 10">
                   Miraflores
                 </option>
-                <option value="San Isidro · Av. Conquistadores 450">
+                <option value="Av. Conquistadores 850, San Isidro">
                   San Isidro
                 </option>
               </select>
@@ -312,7 +508,7 @@ export const HeroStage: React.FC = () => {
 
           {/* 3. Turno Preferido */}
           <div className="lg:col-span-3 px-4 py-3.5 flex items-center gap-3">
-            <Clock className="w-5 h-5 text-[#0D9488] shrink-0" />
+            <Clock className="w-5 h-5 text-[#1D4D4F] shrink-0" />
             <div className="min-w-0 flex-1">
               <label htmlFor="hero-turno-choice" className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">
                 Turno
@@ -321,7 +517,7 @@ export const HeroStage: React.FC = () => {
                 id="hero-turno-choice"
                 value={selectedTurno}
                 onChange={(e) => setSelectedTurno(e.target.value)}
-                className="w-full text-xs sm:text-sm font-extrabold text-[#071322] bg-transparent focus:outline-none cursor-pointer"
+                className="w-full text-xs sm:text-sm font-extrabold text-[#181A1F] bg-transparent focus:outline-none cursor-pointer"
               >
                 <option value="Mañana (9:00 am – 1:00 pm)">Mañana (9:00 am – 1:00 pm)</option>
                 <option value="Tarde (2:00 pm – 7:30 pm)">Tarde (2:00 pm – 7:30 pm)</option>
@@ -337,7 +533,7 @@ export const HeroStage: React.FC = () => {
           <div className="lg:col-span-3 p-2 sm:p-2.5 flex flex-col justify-center gap-1.5">
             <button
               type="submit"
-              className="w-full h-11 px-4 rounded-xl bg-[#071322] hover:bg-[#0D9488] text-white text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+              className="w-full h-11 px-4 rounded-xl bg-[#181A1F] hover:bg-[#1D4D4F] text-white text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
             >
               <Calendar size={14} />
               <span>Agendar Cita Ahora</span>
@@ -352,10 +548,10 @@ export const HeroStage: React.FC = () => {
               <span>O consultar disponibilidad por WhatsApp →</span>
             </button>
           </div>
-        </form>
+        </motion.form>
 
         {/* Guarantees & Credentials Strip Below Floating Bar */}
-        <div className="mt-4 pt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 text-xs text-slate-600 font-medium border-t border-slate-200/80 px-2 items-center">
+        <div className="mt-4 pt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 text-xs text-slate-600 font-medium border-t border-[#E5DFD5] px-2 items-center">
           <div className="lg:col-span-4 flex items-center gap-2">
             <div className="w-6 h-6 rounded-full overflow-hidden border border-slate-300 shrink-0">
               <img
@@ -364,22 +560,22 @@ export const HeroStage: React.FC = () => {
                 className="w-full h-full object-cover object-top"
               />
             </div>
-            <span className="font-bold text-[#071322] whitespace-nowrap">
+            <span className="font-bold text-[#181A1F] whitespace-nowrap">
               Dr. Adrián Castellanos · CMP 74819 · RNE 38291
             </span>
           </div>
 
           <div className="lg:col-span-3 flex items-center gap-1.5 truncate">
-            <CheckCircle2 size={13} className="text-[#0D9488] shrink-0" />
+            <CheckCircle2 size={13} className="text-[#1D4D4F] shrink-0" />
             <span className="truncate">Insumos 100% Sellados DIGEMID</span>
           </div>
 
           <div className="lg:col-span-3 flex items-center gap-1.5 truncate">
-            <CheckCircle2 size={13} className="text-[#0D9488] shrink-0" />
+            <CheckCircle2 size={13} className="text-[#1D4D4F] shrink-0" />
             <span className="truncate">Hasta 12 Cuotas Sin Intereses</span>
           </div>
 
-          <div className="lg:col-span-2 flex items-center gap-1.5 font-bold text-[#071322] truncate lg:justify-end">
+          <div className="lg:col-span-2 flex items-center gap-1.5 font-bold text-[#181A1F] truncate lg:justify-end">
             <span className="truncate">★ 4.9/5 (+12,500 Pacientes)</span>
           </div>
         </div>
